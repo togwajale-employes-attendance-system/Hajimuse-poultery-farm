@@ -1,0 +1,3603 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🐔 Haji Musse Poultry Farm Manager Pro</title>
+
+    <style>
+        /* ============================================================
+           MASTER STYLES - Poultry Farm Manager
+           ============================================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Primary Colors - Poultry Theme */
+            --primary: #D4A017;
+            --primary-light: #F5C842;
+            --primary-dark: #A67B1E;
+            --primary-gradient: linear-gradient(135deg, #D4A017, #F5C842);
+
+            /* Secondary Colors */
+            --secondary: #E8A317;
+            --secondary-light: #F5D06A;
+            --secondary-dark: #B8860B;
+
+            /* Discipline Colors - Each Module Unique */
+            --color-dashboard: #D4A017;
+            --color-eggs: #FF6B35;
+            --color-eggweight: #2ECC71;
+            --color-bodyweight: #3498DB;
+            --color-mortality: #E74C3C;
+            --color-feed: #F39C12;
+            --color-reports: #9B59B6;
+            --color-finance: #1ABC9C;
+            --color-health: #E74C3C;
+            --color-inventory: #2ECC71;
+            --color-admin: #34495E;
+            --color-exchange: #8B5CF6;
+
+            /* Status Colors */
+            --success: #2ECC71;
+            --success-light: #82E0AA;
+            --danger: #E74C3C;
+            --danger-light: #F1948A;
+            --warning: #F39C12;
+            --warning-light: #F8C471;
+            --info: #3498DB;
+            --info-light: #85C1E9;
+
+            /* Background */
+            --bg: #FAF8F0;
+            --bg-card: #FFFFFF;
+            --bg-sidebar: #0D1B2A;
+            --bg-sidebar-hover: rgba(212, 160, 23, 0.12);
+
+            /* Text */
+            --text: #0D1B2A;
+            --text-light: #5D6D7E;
+            --text-white: #FFFFFF;
+
+            /* Border */
+            --border: #E8E0D0;
+            --border-light: #F5F0E8;
+            --shadow: 0 4px 20px rgba(212, 160, 23, 0.08);
+            --shadow-lg: 0 10px 40px rgba(212, 160, 23, 0.12);
+            --shadow-hover: 0 8px 30px rgba(212, 160, 23, 0.16);
+
+            --radius: 16px;
+            --radius-sm: 8px;
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --sidebar-width: 280px;
+            --topbar-height: 64px;
+            --bottombar-height: 60px;
+
+            --gradient-hero: linear-gradient(135deg, #D4A017 0%, #F5C842 50%, #F5D06A 100%);
+        }
+
+        [data-theme="dark"] {
+            --bg: #0D1B2A;
+            --bg-card: #1A2D40;
+            --bg-sidebar: #060E18;
+            --text: #EBF5FB;
+            --text-light: #85A8B8;
+            --border: #1A3A5A;
+            --border-light: #0A1A2A;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+            --shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.5);
+            --shadow-hover: 0 8px 30px rgba(212, 160, 23, 0.15);
+        }
+
+        body {
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            display: flex;
+            min-height: 100vh;
+            transition: all var(--transition);
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        ul {
+            list-style: none;
+        }
+        button {
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-gradient);
+            border-radius: 4px;
+        }
+
+        /* ============================================================
+           SIDEBAR - Vertical Panel
+           ============================================================ */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: var(--sidebar-width);
+            background: var(--bg-sidebar);
+            color: var(--text-white);
+            overflow-y: auto;
+            overflow-x: hidden;
+            z-index: 1000;
+            transition: transform var(--transition);
+            display: flex;
+            flex-direction: column;
+            border-right: 2px solid rgba(212, 160, 23, 0.10);
+        }
+
+        .sidebar-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 20px;
+            font-size: 17px;
+            font-weight: 800;
+            border-bottom: 2px solid rgba(212, 160, 23, 0.10);
+            flex-shrink: 0;
+            min-height: 64px;
+            background: rgba(212, 160, 23, 0.04);
+        }
+
+        .sidebar-brand i {
+            font-size: 28px;
+            color: var(--primary-light);
+        }
+
+        .sidebar-brand span {
+            color: var(--primary-light);
+        }
+
+        .sidebar-brand small {
+            display: block;
+            font-size: 8px;
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.3);
+            letter-spacing: 0.5px;
+        }
+
+        .sidebar-nav {
+            flex: 1;
+            padding: 4px 0;
+            overflow-y: auto;
+        }
+
+        .sidebar-nav ul li {
+            padding: 0 10px;
+        }
+
+        .sidebar-nav ul li a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 14px;
+            border-radius: var(--radius-sm);
+            font-size: 12px;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.6);
+            transition: all var(--transition);
+        }
+
+        .sidebar-nav ul li a:hover {
+            background: var(--bg-sidebar-hover);
+            color: #fff;
+            transform: translateX(4px);
+        }
+
+        .sidebar-nav ul li.active a {
+            background: var(--primary-gradient);
+            color: #fff;
+            box-shadow: 0 4px 20px rgba(212, 160, 23, 0.3);
+        }
+
+        .sidebar-nav ul li a i {
+            width: 18px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .sidebar-nav ul li a .badge {
+            margin-left: auto;
+            font-size: 9px;
+            background: rgba(255, 255, 255, 0.08);
+            padding: 1px 8px;
+            border-radius: 12px;
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .sidebar-nav .divider {
+            padding: 12px 16px 4px;
+            font-size: 9px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: rgba(255, 255, 255, 0.12);
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+            margin-top: 4px;
+        }
+
+        .sidebar-nav .divider:first-of-type {
+            border-top: none;
+            margin-top: 0;
+        }
+
+        .sidebar-footer {
+            padding: 12px 16px;
+            border-top: 2px solid rgba(212, 160, 23, 0.10);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-shrink: 0;
+            background: rgba(212, 160, 23, 0.03);
+        }
+
+        .theme-btn {
+            background: rgba(255, 255, 255, 0.06);
+            border: 2px solid rgba(212, 160, 23, 0.12);
+            color: #fff;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            font-size: 15px;
+            transition: all var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .theme-btn:hover {
+            background: var(--primary-gradient);
+            border-color: var(--primary);
+            transform: rotate(20deg);
+        }
+
+        .sidebar-footer small {
+            color: rgba(255, 255, 255, 0.2);
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        /* ============================================================
+           MAIN CONTENT - Horizontal Panel
+           ============================================================ */
+        .main-content {
+            margin-left: var(--sidebar-width);
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow: hidden;
+            transition: margin var(--transition);
+        }
+
+        /* ============================================================
+           TOPBAR
+           ============================================================ */
+        .topbar {
+            background: var(--bg-card);
+            padding: 0 20px;
+            height: var(--topbar-height);
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            border-bottom: 2px solid var(--border);
+            box-shadow: var(--shadow);
+            flex-shrink: 0;
+            z-index: 50;
+            position: relative;
+        }
+
+        .topbar::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient-hero);
+        }
+
+        .menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 20px;
+            color: var(--text);
+            padding: 4px 8px;
+        }
+
+        .topbar h1 {
+            font-size: 17px;
+            font-weight: 800;
+            flex: 1;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            background: var(--gradient-hero);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .topbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .topbar-date {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-light);
+            background: var(--bg);
+            padding: 4px 12px;
+            border-radius: 20px;
+            border: 2px solid var(--border);
+        }
+
+        .topbar-search {
+            display: flex;
+            align-items: center;
+            background: var(--bg);
+            border: 2px solid var(--border);
+            border-radius: 20px;
+            padding: 2px 12px;
+            gap: 6px;
+        }
+
+        .topbar-search input {
+            border: none;
+            background: transparent;
+            padding: 4px 0;
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--text);
+            width: 140px;
+            outline: none;
+        }
+
+        .topbar-search button {
+            background: none;
+            border: none;
+            color: var(--text-light);
+            padding: 4px;
+            font-size: 13px;
+        }
+
+        .action-btn {
+            background: var(--bg);
+            border: 2px solid var(--border);
+            padding: 5px 12px;
+            border-radius: var(--radius-sm);
+            font-size: 12px;
+            color: var(--text);
+            transition: all var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-weight: 600;
+        }
+
+        .action-btn:hover {
+            background: var(--primary-gradient);
+            color: #fff;
+            border-color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .action-btn.print-hide {
+            display: inline-flex;
+        }
+
+        /* ============================================================
+           WORKSPACE
+           ============================================================ */
+        .workspace {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px 20px 76px;
+            background: var(--bg);
+        }
+
+        /* ============================================================
+           PAGES
+           ============================================================ */
+        .page {
+            display: none;
+            animation: fadeIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(12px) scale(0.98);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* ============================================================
+           DASHBOARD
+           ============================================================ */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 16px;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            border: 2px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: all var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+        }
+
+        .stat-card:nth-child(1)::before {
+            background: linear-gradient(135deg, #D4A017, #F5C842);
+        }
+        .stat-card:nth-child(2)::before {
+            background: linear-gradient(135deg, #FF6B35, #FF9F7B);
+        }
+        .stat-card:nth-child(3)::before {
+            background: linear-gradient(135deg, #2ECC71, #82E0AA);
+        }
+        .stat-card:nth-child(4)::before {
+            background: linear-gradient(135deg, #E74C3C, #F1948A);
+        }
+        .stat-card:nth-child(5)::before {
+            background: linear-gradient(135deg, #3498DB, #85C1E9);
+        }
+        .stat-card:nth-child(6)::before {
+            background: linear-gradient(135deg, #9B59B6, #AF7AC5);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .stat-card i {
+            font-size: 26px;
+        }
+
+        .stat-card:nth-child(1) i {
+            color: #D4A017;
+        }
+        .stat-card:nth-child(2) i {
+            color: #FF6B35;
+        }
+        .stat-card:nth-child(3) i {
+            color: #2ECC71;
+        }
+        .stat-card:nth-child(4) i {
+            color: #E74C3C;
+        }
+        .stat-card:nth-child(5) i {
+            color: #3498DB;
+        }
+        .stat-card:nth-child(6) i {
+            color: #9B59B6;
+        }
+
+        .stat-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stat-label {
+            font-size: 9px;
+            font-weight: 700;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+        }
+
+        .stat-value {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--text);
+        }
+
+        .stat-change {
+            font-size: 10px;
+            font-weight: 600;
+            color: var(--success);
+        }
+
+        .stat-change.negative {
+            color: var(--danger);
+        }
+
+        .dashboard-card {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            padding: 16px;
+            border: 2px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: all var(--transition);
+        }
+
+        .dashboard-card:hover {
+            box-shadow: var(--shadow-hover);
+        }
+
+        .dashboard-card.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .dashboard-card h3 {
+            font-size: 15px;
+            margin-bottom: 12px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .dashboard-card h3::before {
+            content: '';
+            width: 4px;
+            height: 20px;
+            background: var(--gradient-hero);
+            border-radius: 4px;
+        }
+
+        .quick-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .quick-actions button {
+            padding: 8px 16px;
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            background: var(--bg);
+            font-weight: 600;
+            font-size: 12px;
+            transition: all var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .quick-actions button:hover {
+            background: var(--primary-gradient);
+            color: #fff;
+            border-color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .quick-actions button i {
+            font-size: 14px;
+        }
+
+        /* ============================================================
+           MODULE CARDS - Unique Colors per Discipline
+           ============================================================ */
+        .module-card {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            padding: 18px;
+            box-shadow: var(--shadow);
+            border: 2px solid var(--border);
+            margin-bottom: 16px;
+            transition: all var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .module-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+        }
+
+        .module-card:hover {
+            box-shadow: var(--shadow-hover);
+            transform: translateY(-2px);
+        }
+
+        .module-card h2 {
+            font-size: 16px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+        }
+
+        .module-card h2 i {
+            font-size: 18px;
+        }
+
+        .module-card .module-badge {
+            font-size: 10px;
+            font-weight: 700;
+            padding: 2px 12px;
+            border-radius: 20px;
+            color: #fff;
+            margin-left: 8px;
+        }
+
+        /* Discipline-specific colors */
+        .card-eggs::before {
+            background: linear-gradient(135deg, #FF6B35, #FF9F7B);
+        }
+        .card-eggs h2 i {
+            color: #FF6B35;
+        }
+
+        .card-eggweight::before {
+            background: linear-gradient(135deg, #2ECC71, #82E0AA);
+        }
+        .card-eggweight h2 i {
+            color: #2ECC71;
+        }
+
+        .card-bodyweight::before {
+            background: linear-gradient(135deg, #3498DB, #85C1E9);
+        }
+        .card-bodyweight h2 i {
+            color: #3498DB;
+        }
+
+        .card-mortality::before {
+            background: linear-gradient(135deg, #E74C3C, #F1948A);
+        }
+        .card-mortality h2 i {
+            color: #E74C3C;
+        }
+
+        .card-feed::before {
+            background: linear-gradient(135deg, #F39C12, #F8C471);
+        }
+        .card-feed h2 i {
+            color: #F39C12;
+        }
+
+        .card-reports::before {
+            background: linear-gradient(135deg, #9B59B6, #AF7AC5);
+        }
+        .card-reports h2 i {
+            color: #9B59B6;
+        }
+
+        .card-finance::before {
+            background: linear-gradient(135deg, #1ABC9C, #48C9B0);
+        }
+        .card-finance h2 i {
+            color: #1ABC9C;
+        }
+
+        .card-health::before {
+            background: linear-gradient(135deg, #E74C3C, #F1948A);
+        }
+        .card-health h2 i {
+            color: #E74C3C;
+        }
+
+        .card-inventory::before {
+            background: linear-gradient(135deg, #2ECC71, #82E0AA);
+        }
+        .card-inventory h2 i {
+            color: #2ECC71;
+        }
+
+        .card-exchange::before {
+            background: linear-gradient(135deg, #8B5CF6, #A78BFA);
+        }
+        .card-exchange h2 i {
+            color: #8B5CF6;
+        }
+
+        .card-admin::before {
+            background: linear-gradient(135deg, #34495E, #5D6D7E);
+        }
+        .card-admin h2 i {
+            color: #34495E;
+        }
+
+        /* ============================================================
+           FORMS
+           ============================================================ */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 10px;
+        }
+
+        .form-grid .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .form-group label {
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        .form-control,
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 7px 12px;
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-size: 12px;
+            background: var(--bg);
+            color: var(--text);
+            transition: all var(--transition);
+            font-family: inherit;
+            font-weight: 500;
+        }
+
+        .form-control:focus,
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(212, 160, 23, 0.08);
+        }
+
+        .result-group {
+            margin-top: 6px;
+            padding: 12px 14px;
+            background: linear-gradient(135deg, rgba(212, 160, 23, 0.04), rgba(245, 200, 66, 0.04));
+            border-radius: var(--radius-sm);
+            border: 2px solid var(--primary-light);
+            position: relative;
+        }
+
+        .result-group::before {
+            content: '📊';
+            position: absolute;
+            right: 10px;
+            top: 10px;
+            font-size: 16px;
+        }
+
+        .result-group label {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text);
+            text-transform: none;
+            letter-spacing: 0;
+        }
+
+        .result-value {
+            font-size: 22px;
+            font-weight: 800;
+            background: var(--gradient-hero);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: block;
+            margin-top: 2px;
+        }
+
+        /* ============================================================
+           BUTTONS - Colorful
+           ============================================================ */
+        .btn-primary,
+        .btn-secondary,
+        .btn-danger,
+        .btn-success,
+        .btn-warning,
+        .btn-info,
+        .btn-purple {
+            padding: 7px 16px;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-weight: 700;
+            font-size: 11px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all var(--transition);
+            cursor: pointer;
+            color: #fff;
+        }
+
+        .btn-primary {
+            background: var(--primary-gradient);
+            box-shadow: 0 4px 15px rgba(212, 160, 23, 0.25);
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 8px 30px rgba(212, 160, 23, 0.35);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #6C7A89, #95A5A6);
+            box-shadow: 0 4px 15px rgba(108, 122, 137, 0.25);
+        }
+        .btn-secondary:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 8px 30px rgba(108, 122, 137, 0.35);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #E74C3C, #C0392B);
+            box-shadow: 0 4px 15px rgba(231, 76, 60, 0.25);
+        }
+        .btn-danger:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 8px 30px rgba(231, 76, 60, 0.35);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #2ECC71, #27AE60);
+            box-shadow: 0 4px 15px rgba(46, 204, 113, 0.25);
+        }
+        .btn-success:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 8px 30px rgba(46, 204, 113, 0.35);
+        }
+
+        .btn-warning {
+            background: linear-gradient(135deg, #F39C12, #D68910);
+            box-shadow: 0 4px 15px rgba(243, 156, 18, 0.25);
+        }
+        .btn-warning:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 8px 30px rgba(243, 156, 18, 0.35);
+        }
+
+        .btn-info {
+            background: linear-gradient(135deg, #3498DB, #2E86C1);
+            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.25);
+        }
+        .btn-info:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 8px 30px rgba(52, 152, 219, 0.35);
+        }
+
+        .btn-purple {
+            background: linear-gradient(135deg, #8B5CF6, #6D28D9);
+            box-shadow: 0 4px 15px rgba(139, 92, 246, 0.25);
+        }
+        .btn-purple:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 8px 30px rgba(139, 92, 246, 0.35);
+        }
+
+        /* ============================================================
+           TABLES
+           ============================================================ */
+        .table-container {
+            overflow-x: auto;
+            margin-top: 12px;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+        }
+
+        .data-table th {
+            background: var(--bg);
+            padding: 8px 10px;
+            text-align: left;
+            font-weight: 700;
+            border-bottom: 2px solid var(--border);
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            color: var(--text-light);
+        }
+
+        .data-table td {
+            padding: 8px 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .data-table tr:hover td {
+            background: rgba(212, 160, 23, 0.03);
+        }
+
+        .data-table .status-badge {
+            padding: 2px 10px;
+            border-radius: 12px;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .status-badge.active {
+            background: rgba(46, 204, 113, 0.15);
+            color: #2ECC71;
+        }
+        .status-badge.pending {
+            background: rgba(243, 156, 18, 0.15);
+            color: #F39C12;
+        }
+        .status-badge.overdue {
+            background: rgba(231, 76, 60, 0.15);
+            color: #E74C3C;
+        }
+
+        /* ============================================================
+           BOTTOMBAR
+           ============================================================ */
+        .bottombar {
+            position: fixed;
+            bottom: 0;
+            left: var(--sidebar-width);
+            right: 0;
+            height: var(--bottombar-height);
+            background: var(--bg-card);
+            border-top: 2px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 16px;
+            z-index: 40;
+            box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.04);
+            transition: left var(--transition);
+            position: relative;
+        }
+
+        .bottombar::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient-hero);
+        }
+
+        .bottombar .nav-left,
+        .bottombar .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .bottombar .nav-center {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .bottombar .page-indicator {
+            font-size: 11px;
+            color: var(--text-light);
+            font-weight: 700;
+            padding: 2px 12px;
+            background: var(--bg);
+            border-radius: 20px;
+            border: 2px solid var(--border);
+        }
+
+        .bottombar .nav-btn {
+            background: var(--bg);
+            border: 2px solid var(--border);
+            padding: 4px 12px;
+            border-radius: var(--radius-sm);
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text);
+            transition: all var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .bottombar .nav-btn:hover:not(:disabled) {
+            background: var(--primary-gradient);
+            color: #fff;
+            border-color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .bottombar .nav-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        /* ============================================================
+           NOTIFICATION
+           ============================================================ */
+        .notification-toast {
+            position: fixed;
+            bottom: 76px;
+            right: 20px;
+            padding: 10px 18px;
+            border-radius: var(--radius-sm);
+            box-shadow: var(--shadow-lg);
+            z-index: 9999;
+            font-size: 12px;
+            font-weight: 600;
+            animation: slideUp 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            max-width: 360px;
+            background: var(--bg-card);
+            color: var(--text);
+            border: 2px solid var(--primary-light);
+            border-left: 6px solid var(--primary);
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+            to {
+                opacity: 0;
+                transform: translateY(30px) scale(0.95);
+            }
+        }
+
+        .text-center {
+            text-align: center;
+        }
+        .text-muted {
+            color: var(--text-light);
+        }
+
+        /* ============================================================
+           PRINT
+           ============================================================ */
+        @media print {
+            .sidebar,
+            .topbar,
+            .bottombar,
+            .quick-actions,
+            .menu-btn,
+            .theme-btn,
+            .action-btn.print-hide {
+                display: none !important;
+            }
+
+            .main-content {
+                margin-left: 0 !important;
+                padding: 0 !important;
+                height: auto !important;
+                overflow: visible !important;
+            }
+
+            .workspace {
+                padding: 16px !important;
+                overflow: visible !important;
+                height: auto !important;
+            }
+
+            .page {
+                display: block !important;
+                page-break-inside: avoid;
+            }
+
+            .page:not(.active) {
+                display: none !important;
+            }
+
+            #dashboard {
+                display: block !important;
+            }
+
+            .module-card {
+                border: 1px solid #ddd !important;
+                box-shadow: none !important;
+                page-break-inside: avoid;
+            }
+
+            .module-card::before {
+                display: none !important;
+            }
+
+            .stat-card {
+                border: 1px solid #ddd !important;
+                box-shadow: none !important;
+            }
+
+            .result-value {
+                -webkit-text-fill-color: #000 !important;
+                background: none !important;
+            }
+
+            .topbar h1 {
+                -webkit-text-fill-color: #000 !important;
+                background: none !important;
+            }
+        }
+
+        /* ============================================================
+           RESPONSIVE
+           ============================================================ */
+        @media (max-width: 1024px) {
+            .form-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+            .dashboard-grid {
+                grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+                width: 280px;
+            }
+            .sidebar.open {
+                transform: translateX(0);
+                box-shadow: 0 0 60px rgba(0, 0, 0, 0.4);
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .bottombar {
+                left: 0;
+                padding: 0 10px;
+            }
+
+            .menu-btn {
+                display: block;
+            }
+
+            .dashboard-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .topbar h1 {
+                font-size: 14px;
+            }
+
+            .topbar-date {
+                font-size: 9px;
+                padding: 2px 8px;
+            }
+
+            .topbar-search input {
+                width: 80px;
+                font-size: 11px;
+            }
+
+            .action-btn span {
+                display: none;
+            }
+
+            .stat-card {
+                padding: 12px;
+            }
+
+            .stat-value {
+                font-size: 16px;
+            }
+
+            .workspace {
+                padding: 12px 12px 72px;
+            }
+
+            .bottombar .page-indicator {
+                font-size: 9px;
+                padding: 2px 8px;
+            }
+
+            .bottombar .nav-btn {
+                padding: 4px 8px;
+                font-size: 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stat-card {
+                flex-direction: row;
+                padding: 10px 12px;
+            }
+
+            .topbar {
+                padding: 0 8px;
+                gap: 6px;
+            }
+
+            .topbar h1 {
+                font-size: 12px;
+            }
+
+            .topbar-search input {
+                width: 60px;
+            }
+
+            .module-card {
+                padding: 12px;
+            }
+
+            .btn-primary,
+            .btn-secondary,
+            .btn-danger,
+            .btn-success,
+            .btn-warning,
+            .btn-info,
+            .btn-purple {
+                width: 100%;
+                justify-content: center;
+                padding: 6px 12px;
+                font-size: 10px;
+            }
+
+            .bottombar {
+                padding: 0 4px;
+            }
+
+            .bottombar .nav-btn {
+                padding: 3px 6px;
+                font-size: 9px;
+            }
+
+            .bottombar .nav-btn span {
+                display: none;
+            }
+
+            .bottombar .page-indicator {
+                font-size: 8px;
+                padding: 2px 6px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================================
+    SIDEBAR - Vertical Panel
+    ============================================================ -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <i class="fas fa-egg"></i>
+            <div>
+                <span>Poultry Farm</span>
+                <small>Manager Pro</small>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav" id="sidebarNav">
+            <ul>
+                <li class="active"><a href="#dashboard" data-page="dashboard"><i class="fas fa-home"></i> Dashboard</a></li>
+                
+                <li class="divider">🐔 PRODUCTION</li>
+                <li><a href="#egg-count" data-page="egg-count"><i class="fas fa-egg" style="color:#FF6B35;"></i> Egg Count</a></li>
+                <li><a href="#egg-weight" data-page="egg-weight"><i class="fas fa-weight-scale" style="color:#2ECC71;"></i> Egg Weight</a></li>
+                <li><a href="#body-weight" data-page="body-weight"><i class="fas fa-weight" style="color:#3498DB;"></i> Body Weight</a></li>
+                <li><a href="#mortality" data-page="mortality"><i class="fas fa-skull" style="color:#E74C3C;"></i> Mortality</a></li>
+                <li><a href="#feed" data-page="feed"><i class="fas fa-corn" style="color:#F39C12;"></i> Feed Consumption</a></li>
+                
+                <li class="divider">📊 REPORTS</li>
+                <li><a href="#daily-report" data-page="daily-report"><i class="fas fa-chart-bar" style="color:#9B59B6;"></i> Daily Report</a></li>
+                <li><a href="#monthly-report" data-page="monthly-report"><i class="fas fa-chart-area" style="color:#9B59B6;"></i> Monthly Report</a></li>
+                <li><a href="#all-records" data-page="all-records"><i class="fas fa-list" style="color:#9B59B6;"></i> All Records</a></li>
+                
+                <li class="divider">💰 FINANCE</li>
+                <li><a href="#exchange" data-page="exchange"><i class="fas fa-exchange-alt" style="color:#8B5CF6;"></i> Exchange Rates</a></li>
+                <li><a href="#cost" data-page="cost"><i class="fas fa-coins" style="color:#1ABC9C;"></i> Cost Tracking</a></li>
+                
+                <li class="divider">🔧 MANAGEMENT</li>
+                <li><a href="#health" data-page="health"><i class="fas fa-heartbeat" style="color:#E74C3C;"></i> Health Records</a></li>
+                <li><a href="#inventory" data-page="inventory"><i class="fas fa-boxes" style="color:#2ECC71;"></i> Inventory</a></li>
+                
+                <li class="divider">⚙️ SYSTEM</li>
+                <li><a href="#backup" data-page="backup"><i class="fas fa-database" style="color:#34495E;"></i> Backup</a></li>
+                <li><a href="#settings" data-page="settings"><i class="fas fa-cog" style="color:#34495E;"></i> Settings</a></li>
+            </ul>
+        </nav>
+
+        <div class="sidebar-footer">
+            <button id="themeToggle" class="theme-btn">
+                <i class="fas fa-moon"></i>
+            </button>
+            <small>v2.0 🐔</small>
+        </div>
+    </aside>
+
+    <!-- ============================================================
+    MAIN CONTENT - Horizontal Panel
+    ============================================================ -->
+    <main class="main-content">
+
+        <!-- TOP BAR -->
+        <header class="topbar">
+            <button id="sidebarToggle" class="menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <h1 id="pageTitle">🐔 Poultry Farm Manager Pro</h1>
+            <div class="topbar-actions">
+                <div class="topbar-search">
+                    <input type="text" id="globalSearch" placeholder="Search..." onkeyup="globalSearch(this.value)" />
+                    <button><i class="fas fa-search"></i></button>
+                </div>
+                <span class="topbar-date" id="currentDate"></span>
+                <button id="printBtn" class="action-btn print-hide"><i class="fas fa-print"></i> <span>Print</span></button>
+                <button id="pdfBtn" class="action-btn print-hide"><i class="fas fa-file-pdf"></i> <span>PDF</span></button>
+                <button id="excelBtn" class="action-btn print-hide"><i class="fas fa-file-excel"></i> <span>Excel</span></button>
+            </div>
+        </header>
+
+        <!-- WORKSPACE -->
+        <div class="workspace" id="workspace">
+
+            <!-- ============================================================
+            DASHBOARD
+            ============================================================ -->
+            <section id="dashboard" class="page active">
+                <div class="dashboard-grid">
+                    <div class="stat-card">
+                        <i class="fas fa-egg"></i>
+                        <div class="stat-info">
+                            <span class="stat-label">Today's Eggs</span>
+                            <span class="stat-value" id="todayEggs">0</span>
+                            <span class="stat-change">↑ production</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-calendar-day"></i>
+                        <div class="stat-info">
+                            <span class="stat-label">Monthly Eggs</span>
+                            <span class="stat-value" id="monthEggs">0</span>
+                            <span class="stat-change">↑ this month</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-weight-scale"></i>
+                        <div class="stat-info">
+                            <span class="stat-label">Avg Egg Weight</span>
+                            <span class="stat-value" id="avgEggWeight">0 <small>g</small></span>
+                            <span class="stat-change">↑ quality</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-skull"></i>
+                        <div class="stat-info">
+                            <span class="stat-label">Mortality Rate</span>
+                            <span class="stat-value" id="mortalityRate">0 <small>%</small></span>
+                            <span class="stat-change negative">↓ health</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-corn"></i>
+                        <div class="stat-info">
+                            <span class="stat-label">Feed Today</span>
+                            <span class="stat-value" id="todayFeed">0 <small>kg</small></span>
+                            <span class="stat-change">↑ consumption</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-chart-line"></i>
+                        <div class="stat-info">
+                            <span class="stat-label">Total Eggs</span>
+                            <span class="stat-value" id="totalEggs">0</span>
+                            <span class="stat-change">↑ all time</span>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card full-width">
+                        <h3> Quick Actions</h3>
+                        <div class="quick-actions">
+                            <button onclick="navigateTo('egg-count')"><i class="fas fa-egg"></i> Record Eggs</button>
+                            <button onclick="navigateTo('egg-weight')"><i class="fas fa-weight-scale"></i> Record Egg Weight</button>
+                            <button onclick="navigateTo('body-weight')"><i class="fas fa-weight"></i> Record Body Weight</button>
+                            <button onclick="navigateTo('mortality')"><i class="fas fa-skull"></i> Record Mortality</button>
+                            <button onclick="navigateTo('feed')"><i class="fas fa-corn"></i> Record Feed</button>
+                            <button onclick="navigateTo('daily-report')"><i class="fas fa-chart-bar"></i> Daily Report</button>
+                            <button onclick="generateSampleData()"><i class="fas fa-database"></i> Load Sample Data</button>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card full-width">
+                        <h3>📊 Exchange Rates (Black Market)</h3>
+                        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:8px;">
+                            <div style="background:var(--bg);padding:10px;border-radius:8px;text-align:center;border:2px solid var(--border);">
+                                <div style="font-size:11px;color:var(--text-light);font-weight:600;">🇪🇹 ETB</div>
+                                <div style="font-size:18px;font-weight:800;color:#D4A017;" id="etbRate">185.70</div>
+                                <div style="font-size:10px;color:#2ECC71;">▲ +1.2%</div>
+                            </div>
+                            <div style="background:var(--bg);padding:10px;border-radius:8px;text-align:center;border:2px solid var(--border);">
+                                <div style="font-size:11px;color:var(--text-light);font-weight:600;">🇺🇸 USD</div>
+                                <div style="font-size:18px;font-weight:800;color:#3498DB;" id="usdRate">1.00</div>
+                                <div style="font-size:10px;color:var(--text-light);">Base</div>
+                            </div>
+                            <div style="background:var(--bg);padding:10px;border-radius:8px;text-align:center;border:2px solid var(--border);">
+                                <div style="font-size:11px;color:var(--text-light);font-weight:600;">🇸🇱 SLS</div>
+                                <div style="font-size:18px;font-weight:800;color:#F39C12;" id="slsRate">11,000.50</div>
+                                <div style="font-size:10px;color:#2ECC71;">▲ +0.8%</div>
+                            </div>
+                            <div style="background:var(--bg);padding:10px;border-radius:8px;text-align:center;border:2px solid var(--border);">
+                                <div style="font-size:11px;color:var(--text-light);font-weight:600;">📊 USD/ETB</div>
+                                <div style="font-size:18px;font-weight:800;color:#8B5CF6;" id="exchangeRate">0.00538</div>
+                                <div style="font-size:10px;color:var(--text-light);">Live</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card full-width">
+                        <h3>📋 Recent Activities</h3>
+                        <div id="recentActivities" class="recent-list">
+                            <p class="text-muted">No recent activities</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================================
+            EGG COUNT
+            ============================================================ -->
+            <section id="egg-count" class="page">
+                <div class="module-card card-eggs">
+                    <h2><i class="fas fa-egg" style="color:#FF6B35;"></i> Egg Count Entry</h2>
+                    <div style="background:rgba(255,107,53,0.08);padding:8px 14px;border-radius:6px;margin-bottom:12px;border-left:3px solid #FF6B35;font-size:11px;">
+                        <strong>🥚 Record daily egg production for your 4,000-bird layer flock</strong>
+                    </div>
+                    <form id="eggForm" class="form-grid">
+                        <div class="form-group"><label>📅 Date</label><input type="date" id="eggDate" required /></div>
+                        <div class="form-group"><label>🥚 Number of Eggs</label><input type="number" id="eggCount" placeholder="e.g. 3200" required /></div>
+                        <div class="form-group"><label>📊 Flock Size</label><input type="number" id="eggFlock" value="4000" readonly /></div>
+                        <div class="form-group full-width result-group">
+                            <label>📊 Production Rate</label>
+                            <output id="eggResult" class="result-value">0% | Production: 0 eggs</output>
+                        </div>
+                        <div class="form-group full-width">
+                            <button type="submit" class="btn-primary"><i class="fas fa-save"></i> Save Record</button>
+                            <button type="reset" class="btn-secondary"><i class="fas fa-undo"></i> Clear</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="module-card" style="border-top-color:#FF6B35;">
+                    <h2><i class="fas fa-list" style="color:#FF6B35;"></i> Egg Count History</h2>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Egg Count</th>
+                                    <th>Flock Size</th>
+                                    <th>Production Rate</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="eggTableBody">
+                                <tr><td colspan="5" class="text-center text-muted">No records</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================================
+            EGG WEIGHT
+            ============================================================ -->
+            <section id="egg-weight" class="page">
+                <div class="module-card card-eggweight">
+                    <h2><i class="fas fa-weight-scale" style="color:#2ECC71;"></i> Egg Weight Entry</h2>
+                    <div style="background:rgba(46,204,113,0.08);padding:8px 14px;border-radius:6px;margin-bottom:12px;border-left:3px solid #2ECC71;font-size:11px;">
+                        <strong>⚖️ Record average egg weight to track quality</strong>
+                    </div>
+                    <form id="eggWeightForm" class="form-grid">
+                        <div class="form-group"><label>📅 Date</label><input type="date" id="ewDate" required /></div>
+                        <div class="form-group"><label>⚖️ Avg Egg Weight (g)</label><input type="number" step="0.1" id="ewWeight" placeholder="e.g. 62.5" required /></div>
+                        <div class="form-group"><label>📊 Grade</label>
+                            <select id="ewGrade" class="form-control">
+                                <option value="A">Grade A (≥60g)</option>
+                                <option value="B">Grade B (50-59g)</option>
+                                <option value="C">Grade C (40-49g)</option>
+                            </select>
+                        </div>
+                        <div class="form-group full-width result-group">
+                            <label>📊 Quality Status</label>
+                            <output id="ewResult" class="result-value">✅ Grade A - Premium Quality</output>
+                        </div>
+                        <div class="form-group full-width">
+                            <button type="submit" class="btn-success"><i class="fas fa-save"></i> Save Record</button>
+                            <button type="reset" class="btn-secondary"><i class="fas fa-undo"></i> Clear</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="module-card" style="border-top-color:#2ECC71;">
+                    <h2><i class="fas fa-list" style="color:#2ECC71;"></i> Egg Weight History</h2>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Weight (g)</th>
+                                    <th>Grade</th>
+                                    <th>Quality</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ewTableBody">
+                                <tr><td colspan="5" class="text-center text-muted">No records</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================================
+            BODY WEIGHT
+            ============================================================ -->
+            <section id="body-weight" class="page">
+                <div class="module-card card-bodyweight">
+                    <h2><i class="fas fa-weight" style="color:#3498DB;"></i> Body Weight Entry</h2>
+                    <div style="background:rgba(52,152,219,0.08);padding:8px 14px;border-radius:6px;margin-bottom:12px;border-left:3px solid #3498DB;font-size:11px;">
+                        <strong>🐔 Track average body weight for flock health monitoring</strong>
+                    </div>
+                    <form id="bodyWeightForm" class="form-grid">
+                        <div class="form-group"><label>📅 Date</label><input type="date" id="bwDate" required /></div>
+                        <div class="form-group"><label>🐔 Avg Body Weight (kg)</label><input type="number" step="0.01" id="bwWeight" placeholder="e.g. 1.85" required /></div>
+                        <div class="form-group"><label>📊 Age (weeks)</label><input type="number" id="bwAge" placeholder="e.g. 24" required /></div>
+                        <div class="form-group full-width result-group">
+                            <label>📊 Health Status</label>
+                            <output id="bwResult" class="result-value">✅ Healthy - On Target</output>
+                        </div>
+                        <div class="form-group full-width">
+                            <button type="submit" class="btn-info"><i class="fas fa-save"></i> Save Record</button>
+                            <button type="reset" class="btn-secondary"><i class="fas fa-undo"></i> Clear</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="module-card" style="border-top-color:#3498DB;">
+                    <h2><i class="fas fa-list" style="color:#3498DB;"></i> Body Weight History</h2>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Weight (kg)</th>
+                                    <th>Age (weeks)</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="bwTableBody">
+                                <tr><td colspan="5" class="text-center text-muted">No records</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================================
+            MORTALITY
+            ============================================================ -->
+            <section id="mortality" class="page">
+                <div class="module-card card-mortality">
+                    <h2><i class="fas fa-skull" style="color:#E74C3C;"></i> Mortality Entry</h2>
+                    <div style="background:rgba(231,76,60,0.08);padding:8px 14px;border-radius:6px;margin-bottom:12px;border-left:3px solid #E74C3C;font-size:11px;">
+                        <strong>💀 Record daily mortality to monitor flock health</strong>
+                    </div>
+                    <form id="mortalityForm" class="form-grid">
+                        <div class="form-group"><label>📅 Date</label><input type="date" id="mortDate" required /></div>
+                        <div class="form-group"><label>💀 Number of Dead Birds</label><input type="number" id="mortCount" placeholder="e.g. 5" required /></div>
+                        <div class="form-group"><label>📊 Cause</label>
+                            <select id="mortCause" class="form-control">
+                                <option value="Unknown">Unknown</option>
+                                <option value="Disease">Disease</option>
+                                <option value="Injury">Injury</option>
+                                <option value="Stress">Stress</option>
+                                <option value="Natural">Natural</option>
+                            </select>
+                        </div>
+                        <div class="form-group full-width result-group">
+                            <label>📊 Mortality Rate</label>
+                            <output id="mortResult" class="result-value">0.00% | Cumulative: 0 birds</output>
+                        </div>
+                        <div class="form-group full-width">
+                            <button type="submit" class="btn-danger"><i class="fas fa-save"></i> Save Record</button>
+                            <button type="reset" class="btn-secondary"><i class="fas fa-undo"></i> Clear</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="module-card" style="border-top-color:#E74C3C;">
+                    <h2><i class="fas fa-list" style="color:#E74C3C;"></i> Mortality History</h2>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Mortality</th>
+                                    <th>Cause</th>
+                                    <th>Rate</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="mortTableBody">
+                                <tr><td colspan="5" class="text-center text-muted">No records</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================================
+            FEED CONSUMPTION
+            ============================================================ -->
+            <section id="feed" class="page">
+                <div class="module-card card-feed">
+                    <h2><i class="fas fa-corn" style="color:#F39C12;"></i> Feed Consumption Entry</h2>
+                    <div style="background:rgba(243,156,18,0.08);padding:8px 14px;border-radius:6px;margin-bottom:12px;border-left:3px solid #F39C12;font-size:11px;">
+                        <strong>🌾 Track daily feed consumption for cost management</strong>
+                    </div>
+                    <form id="feedForm" class="form-grid">
+                        <div class="form-group"><label>📅 Date</label><input type="date" id="feedDate" required /></div>
+                        <div class="form-group"><label>🌾 Feed Consumed (kg)</label><input type="number" step="0.1" id="feedAmount" placeholder="e.g. 450.0" required /></div>
+                        <div class="form-group"><label>📊 Feed Type</label>
+                            <select id="feedType" class="form-control">
+                                <option value="Layer Mash">Layer Mash</option>
+                                <option value="Layer Pellets">Layer Pellets</option>
+                                <option value="Grower Feed">Grower Feed</option>
+                            </select>
+                        </div>
+                        <div class="form-group"><label>💰 Cost per kg (ETB)</label><input type="number" step="0.5" id="feedCost" value="15.0" /></div>
+                        <div class="form-group full-width result-group">
+                            <label>📊 Feed Summary</label>
+                            <output id="feedResult" class="result-value">0.0 kg | FCR: 0.00 | Cost: ETB 0.00</output>
+                        </div>
+                        <div class="form-group full-width">
+                            <button type="submit" class="btn-warning"><i class="fas fa-save"></i> Save Record</button>
+                            <button type="reset" class="btn-secondary"><i class="fas fa-undo"></i> Clear</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="module-card" style="border-top-color:#F39C12;">
+                    <h2><i class="fas fa-list" style="color:#F39C12;"></i> Feed History</h2>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Feed (kg)</th>
+                                    <th>Type</th>
+                                    <th>Cost (ETB)</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="feedTableBody">
+                                <tr><td colspan="5" class="text-center text-muted">No records</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================================
+            DAILY REPORT
+            ============================================================ -->
+            <section id="daily-report" class="page">
+                <div class="module-card card-reports">
+                    <h2><i class="fas fa-chart-bar" style="color:#9B59B6;"></i> Daily Report</h2>
+                    <div style="background:rgba(155,89,182,0.08);padding:8px 14px;border-radius:6px;margin-bottom:12px;border-left:3px solid #9B59B6;font-size:11px;">
+                        <strong>📊 Comprehensive daily report with all metrics</strong>
+                    </div>
+                    <form class="form-grid">
+                        <div class="form-group"><label>📅 Date</label><input type="date" id="reportDate" /></div>
+                        <div class="form-group full-width">
+                            <button type="submit" class="btn-primary" onclick="generateDailyReport()"><i class="fas fa-chart-bar"></i> Generate Report</button>
+                            <button type="button" class="btn-success" onclick="exportDailyReport()"><i class="fas fa-file-excel"></i> Export</button>
+                            <button type="button" class="btn-info" onclick="printDailyReport()"><i class="fas fa-print"></i> Print</button>
+                        </div>
+                    </form>
+                    <div id="dailyReportContent" style="margin-top:12px;padding:16px;background:var(--bg);border-radius:8px;border:2px solid var(--border);min-height:150px;">
+                        <p class="text-muted">Select a date and click Generate</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================================
+            MONTHLY REPORT
+            ============================================================ -->
+            <section id="monthly-report" class="page">
+                <div class="module-card card-reports">
+                    <h2><i class="fas fa-chart-area" style="color:#9B59B6;"></i> Monthly Report</h2>
+                    <div style="background:rgba(155,89,182,0.08);padding:8px 14px;border-radius:6px;margin-bottom:12px;border-left:3px solid #9B59B6;font-size:11px;">
+                        <strong>📊 Monthly summary with trends and analysis</strong>
+                    </div>
+                    <form class="form-grid">
+                        <div class="form-group"><label>📅 Month</label>
+                            <select id="monthSelect" class="form-control">
+                                <option value="0">January</option><option value="1">February</option>
+                                <option value="2">March</option><option value="3">April</option>
+                                <option value="4">May</option><option value="5">June</option>
+                                <option value="6">July</option><option value="7">August</option>
+                                <option value="8">September</option><option value="9">October</option>
+                                <option value="10">November</option><option value="11">December</option>
+                            </select>
+                        </div>
+                        <div class="form-group"><label>📅 Year</label><input type="number" id="monthYear" value="2026" step="1" /></div>
+                        <div class="form-group full-width">
+                            <button type="submit" class="btn-primary" onclick="generateMonthlyReport()"><i class="fas fa-chart-area"></i> Generate</button>
+                            <button type="button" class="btn-success" onclick="exportMonthlyReport()"><i class="fas fa-file-excel"></i> Export</button>
+                        </div>
+                    </form>
+                    <div id="monthlyReportContent" style="margin-top:12px;padding:16px;background:var(--bg);border-radius:8px;border:2px solid var(--border);min-height:150px;">
+                        <p class="text-muted">Select a month and click Generate</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================================
+            ALL RECORDS
+            ============================================================ -->
+            <section id="all-records" class="page">
+                <div class="module-card" style="border-top-color:#9B59B6;">
+                    <h2><i class="fas fa-list" style="color:#9B59B6;"></i> All Records</h2>
+                    <div style="background:rgba(155,89,182,0.08);padding:8px 14px;border-radius:6px;margin-bottom:12px;border-left:3px solid #9B59B6;font-size:11px;">
+                        <strong>📋 Complete data view with export options</strong>
+                    </div>
+                    <div style="margin-bottom:12px;">
+                        <button class="btn-success" onclick="exportAllData()"><i class="fas fa-file-excel"></i> Export Excel</button>
+                        <button class="btn-purple" onclick="downloadPDF()"><i class="fas fa-file-pdf"></i> Download PDF</button>
+                        <button class="btn-primary" onclick="window.print()"><i class="fas fa-print"></i> Print</button>
+                        <button class="btn-danger" onclick="clearAllData()"><i class="fas fa-trash"></i> Clear All</button>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>🥚 Eggs</th>
+                                    <th>⚖️ Egg Wt (g)</th>
+                                    <th>🐔 Body Wt (kg)</th>
+                                    <th>💀 Mortality</th>
+                                    <th>🌾 Feed (kg)</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="allRecordsBody">
+                                <tr><td colspan="7" class="text-center text-muted">No records</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================================
+            EXCHANGE RATES
+            ============================================================ -->
+            <section id="exchange" class="page">
+                <div class="module-card card-exchange">
+                    <h2><i class="fas fa-exchange-alt" style="color:#8B5CF6;"></i> Exchange Rates</h2>
+                    <div style="background:rgba(139,92,246,0.08);padding:8px 14px;border-radius:6px;margin-bottom:12px;border-left:3px solid #8B5CF6;font-size:11px;">
+                        <strong>💱 Live black market exchange rates: USD, ETB, SLS</strong>
+                    </div>
+                    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;">
+                        <div style="background:var(--bg);padding:16px;border-radius:8px;border:2px solid var(--border);text-align:center;">
+                            <i class="fas fa-dollar-sign" style="font-size:32px;color:#2ECC71;"></i>
+                            <div style="font-size:12px;color:var(--text-light);font-weight:600;margin-top:6px;">🇺🇸 USD</div>
+                            <div style="font-size:24px;font-weight:800;color:#2ECC71;">1.00</div>
+                            <div style="font-size:11px;color:var(--text-light);">Base Currency</div>
+                        </div>
+                        <div style="background:var(--bg);padding:16px;border-radius:8px;border:2px solid var(--border);text-align:center;">
+                            <i class="fas fa-money-bill" style="font-size:32px;color:#D4A017;"></i>
+                            <div style="font-size:12px;color:var(--text-light);font-weight:600;margin-top:6px;">🇪🇹 ETB</div>
+                            <div style="font-size:24px;font-weight:800;color:#D4A017;" id="exchangeEtb">185.70</div>
+                            <div style="font-size:11px;color:#2ECC71;">▲ +1.2%</div>
+                        </div>
+                        <div style="background:var(--bg);padding:16px;border-radius:8px;border:2px solid var(--border);text-align:center;">
+                            <i class="fas fa-money-bill-wave" style="font-size:32px;color:#F39C12;"></i>
+                            <div style="font-size:12px;color:var(--text-light);font-weight:600;margin-top:6px;">🇸🇱 SLS</div>
+                            <div style="font-size:24px;font-weight:800;color:#F39C12;" id="exchangeSls">11,000.50</div>
+                            <div style="font-size:11px;color:#2ECC71;">▲ +0.8%</div>
+                        </div>
+                        <div style="background:var(--bg);padding:16px;border-radius:8px;border:2px solid var(--border);text-align:center;">
+                            <i class="fas fa-calculator" style="font-size:32px;color:#8B5CF6;"></i>
+                            <div style="font-size:12px;color:var(--text-light);font-weight:600;margin-top:6px;">📊 USD/ETB</div>
+                            <div style="font-size:24px;font-weight:800;color:#8B5CF6;" id="exchangeUsdEtb">0.00538</div>
+                            <div style="font-size:11px;color:var(--text-light);">Live Rate</div>
+                        </div>
+                    </div>
+                    <div style="margin-top:16px;padding:12px;background:var(--bg);border-radius:8px;border:2px solid var(--border);">
+                        <p style="font-size:12px;color:var(--text-light);">
+                            <i class="fas fa-info-circle"></i> Exchange rates update automatically every 30 seconds.
+                            <button class="btn-primary" style="padding:4px 12px;font-size:10px;margin-left:10px;" onclick="updateExchangeRates()"><i class="fas fa-sync"></i> Refresh</button>
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================================
+            COST TRACKING
+            ============================================================ -->
+            <section id="cost" class="page">
+                <div class="module-card card-finance">
+                    <h2><i class="fas fa-coins" style="color:#1ABC9C;"></i> Cost Tracking</h2>
+                    <div style="background:rgba(26,188,156,0.08);padding:8px 14px;border-radius:6px;margin-bottom:12px;border-left:3px solid #1ABC9C;font-size:11px;">
+                        <strong>💰 Track farm costs and calculate profitability</strong>
+                    </div>
+                    <form class="form-grid">
+                        <div class="form-group"><label>📅 Date</label><input type="date" id="costDate" /></div>
+                        <div class="form-group"><label>📊 Category</label>
+                            <select id="costCategory" class="form-control">
+                                <option value="Feed">Feed</option>
+                                <option value="Medication">Medication</option>
+                                <option value="Labor">Labor</option>
+                                <option value="Equipment">Equipment</option>
+                                <option value="Utilities">Utilities</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group"><label>💰 Amount (ETB)</label><input type="number" id="costAmount" placeholder="e.g. 15000" /></div>
+                        <div class="form-group"><label>📝 Description</label><input type="text" id="costDesc" placeholder="Brief description" /></div>
+                        <div class="form-group full-width result-group">
+                            <label>📊 Cost Summary</label>
+                            <output id="costResult" class="result-value">Total Costs: ETB 0.00 | Average: ETB 0.00/day</output>
+                        </div>
+                        <div class="form-group full-width">
+                            <button type="submit" class="btn-success"><i class="fas fa-save"></i> Save Cost</button>
+                            <button type="reset" class="btn-secondary"><i class="fas fa-undo"></i> Reset</button>
+                            <button type="button" class="btn-info" onclick="calculateCostSummary()"><i class="fas fa-calculator"></i> Calculate Summary</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- ============================================================
+            HEALTH RECORDS
+            ============================================================ -->
+            <section id="health" class="page">
+                <div class="module-card card-health">
+                    <h2><i class="fas fa-heartbeat" style="color:#E74C3C;"></i> Health Records</h2>
+                    <div style="background:rgba(231,76,60,0.08);padding:8px 14px;border-radius:6px;margin-bottom:12px;border-left:3px solid #E74C3C;font-size:11px;">
+                        <strong>🏥 Track vaccinations, treatments, and health events</strong>
+                    </div>
+                    <form class="form-grid">
+                        <div class="form-group"><label>📅 Date</label><input type="date" id="healthDate" /></div>
+                        <div class="form-group"><label>📊 Type</label>
+                            <select id="healthType" class="form-control">
+                                <option value="Vaccination">Vaccination</option>
+                                <option value="Treatment">Treatment</option>
+                                <option value="Check-up">Check-up</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group"><label>💊 Treatment</label><input type="text" id="healthTreatment" placeholder="e.g. NDV vaccine" /></div>
+                        <div class="form-group"><label>📊 Status</label>
+                            <select id="healthStatus" class="form-control">
+                                <option value="Completed">Completed</option>
+                                <option value="Pending">Pending</option>
+                                <option value="Scheduled">Scheduled</option>
+                            </select>
+                        </div>
+                        <div class="form-group full-width">
+                            <button type="submit" class="btn-danger"><i class="fas fa-save"></i> Save Record</button>
+                            <button type="reset" class="btn-secondary"><i class="fas fa-undo"></i> Reset</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- ============================================================
+            INVENTORY
+            ============================================================ -->
+            <section id="inventory" class="page">
+                <div class="module-card card-inventory">
+                    <h2><i class="fas fa-boxes" style="color:#2ECC71;"></i> Inventory Management</h2>
+                    <div style="background:rgba(46,204,113,0.08);padding:8px 14px;border-radius:6px;margin-bottom:12px;border-left:3px solid #2ECC71;font-size:11px;">
+                        <strong>📦 Track feed inventory, medications, and equipment</strong>
+                    </div>
+                    <form class="form-grid">
+                        <div class="form-group"><label>🔢 Item Code</label><input type="text" id="invCode" value="INV-001" /></div>
+                        <div class="form-group"><label>📦 Item Name</label><input type="text" id="invName" placeholder="e.g. Layer Mash" /></div>
+                        <div class="form-group"><label>📊 Category</label>
+                            <select id="invCategory" class="form-control">
+                                <option value="Feed">Feed</option>
+                                <option value="Medication">Medication</option>
+                                <option value="Equipment">Equipment</option>
+                            </select>
+                        </div>
+                        <div class="form-group"><label>🔢 Quantity</label><input type="number" id="invQty" value="100" /></div>
+                        <div class="form-group"><label>📊 Unit</label>
+                            <select id="invUnit" class="form-control">
+                                <option value="kg">kg</option>
+                                <option value="bags">bags</option>
+                                <option value="units">units</option>
+                            </select>
+                        </div>
+                        <div class="form-group full-width">
+                            <button type="submit" class="btn-success"><i class="fas fa-plus"></i> Add Item</button>
+                            <button type="reset" class="btn-secondary"><i class="fas fa-undo"></i> Reset</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- ============================================================
+            BACKUP
+            ============================================================ -->
+            <section id="backup" class="page">
+                <div class="module-card card-admin">
+                    <h2><i class="fas fa-database" style="color:#34495E;"></i> Backup & Restore</h2>
+                    <div style="background:rgba(52,73,94,0.08);padding:8px 14px;border-radius:6px;margin-bottom:12px;border-left:3px solid #34495E;font-size:11px;">
+                        <strong>💾 Protect your data with backup and restore</strong>
+                    </div>
+                    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;">
+                        <div style="background:var(--bg);padding:16px;border-radius:8px;border:2px solid var(--border);text-align:center;">
+                            <i class="fas fa-cloud-upload-alt" style="font-size:36px;color:#D4A017;"></i>
+                            <h4 style="margin:8px 0;font-size:14px;">Create Backup</h4>
+                            <button class="btn-success" onclick="createBackup()" style="margin-top:8px;"><i class="fas fa-download"></i> Backup Now</button>
+                        </div>
+                        <div style="background:var(--bg);padding:16px;border-radius:8px;border:2px solid var(--border);text-align:center;">
+                            <i class="fas fa-cloud-upload-alt" style="font-size:36px;color:#2ECC71;"></i>
+                            <h4 style="margin:8px 0;font-size:14px;">Restore Backup</h4>
+                            <button class="btn-warning" onclick="restoreBackup()" style="margin-top:8px;"><i class="fas fa-upload"></i> Restore</button>
+                        </div>
+                    </div>
+                    <div id="backupStatus" style="margin-top:12px;padding:12px;background:var(--bg);border-radius:8px;border:2px solid var(--border);min-height:40px;">
+                        <p class="text-muted">Ready for backup operations</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================================
+            SETTINGS
+            ============================================================ -->
+            <section id="settings" class="page">
+                <div class="module-card card-admin">
+                    <h2><i class="fas fa-cog" style="color:#34495E;"></i> Settings</h2>
+                    <div style="background:rgba(52,73,94,0.08);padding:8px 14px;border-radius:6px;margin-bottom:12px;border-left:3px solid #34495E;font-size:11px;">
+                        <strong>⚙️ Configure farm settings and preferences</strong>
+                    </div>
+                    <form class="form-grid">
+                        <div class="form-group"><label>🏷️ Farm Name</label><input type="text" id="farmName" value="My Poultry Farm" /></div>
+                        <div class="form-group"><label>📊 Flock Size</label><input type="number" id="farmFlock" value="4000" /></div>
+                        <div class="form-group"><label>📅 Start Date</label><input type="date" id="farmStart" /></div>
+                        <div class="form-group"><label>📊 Currency</label>
+                            <select id="farmCurrency" class="form-control">
+                                <option value="ETB">ETB - Ethiopian Birr</option>
+                                <option value="USD">USD - US Dollar</option>
+                                <option value="SLS">SLS - Somaliland Shilling</option>
+                            </select>
+                        </div>
+                        <div class="form-group full-width">
+                            <button type="submit" class="btn-primary"><i class="fas fa-save"></i> Save Settings</button>
+                            <button type="reset" class="btn-secondary"><i class="fas fa-undo"></i> Reset</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+        </div><!-- /workspace -->
+
+        <!-- ============================================================
+        BOTTOMBAR
+        ============================================================ -->
+        <div class="bottombar" id="bottombar">
+            <div class="nav-left">
+                <button id="navBack" class="nav-btn"><i class="fas fa-arrow-left"></i> <span>Back</span></button>
+                <button id="navClear" class="nav-btn"><i class="fas fa-eraser"></i> <span>Clear</span></button>
+            </div>
+
+            <div class="nav-center">
+                <button id="navPrev" class="nav-btn"><i class="fas fa-chevron-left"></i> <span>Prev</span></button>
+                <span class="page-indicator" id="pageIndicator">1 / 20</span>
+                <button id="navNext" class="nav-btn"><span>Next</span> <i class="fas fa-chevron-right"></i></button>
+            </div>
+
+            <div class="nav-right">
+                <button id="navPrint" class="nav-btn print-hide"><i class="fas fa-print"></i> <span>Print</span></button>
+                <button id="navPdf" class="nav-btn print-hide"><i class="fas fa-file-pdf"></i> <span>PDF</span></button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ============================================================
+    FONT AWESOME
+    ============================================================ -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    <!-- ============================================================
+    JAVASCRIPT - Complete System
+    ============================================================ -->
+    <script>
+        // ================================================================
+        // APP CONTROLLER - Poultry Farm Manager
+        // ================================================================
+
+        const App = {
+            state: {
+                theme: 'light',
+                currentPage: 'dashboard',
+                // Data stores
+                eggRecords: [],
+                eggWeightRecords: [],
+                bodyWeightRecords: [],
+                mortalityRecords: [],
+                feedRecords: [],
+                costRecords: [],
+                healthRecords: [],
+                inventory: [],
+                audit: [],
+                counter: { egg: 0, eggWeight: 0, bodyWeight: 0, mortality: 0, feed: 0 }
+            },
+
+            pageOrder: [
+                'dashboard', 'egg-count', 'egg-weight', 'body-weight', 'mortality', 'feed',
+                'daily-report', 'monthly-report', 'all-records',
+                'exchange', 'cost', 'health', 'inventory',
+                'backup', 'settings'
+            ],
+
+            pageTitles: {
+                'dashboard': '🐔 Dashboard',
+                'egg-count': '🥚 Egg Count',
+                'egg-weight': '⚖️ Egg Weight',
+                'body-weight': '🐔 Body Weight',
+                'mortality': '💀 Mortality',
+                'feed': '🌾 Feed Consumption',
+                'daily-report': '📊 Daily Report',
+                'monthly-report': '📈 Monthly Report',
+                'all-records': '📋 All Records',
+                'exchange': '💱 Exchange Rates',
+                'cost': '💰 Cost Tracking',
+                'health': '🏥 Health Records',
+                'inventory': '📦 Inventory',
+                'backup': '💾 Backup',
+                'settings': '⚙️ Settings'
+            },
+
+            // ============================================================
+            // INIT
+            // ============================================================
+
+            init() {
+                this.loadState();
+                this.setupEventListeners();
+                this.setupTheme();
+                this.setupNavigation();
+                this.setupForms();
+                this.setupBottombar();
+                this.renderAll();
+                this.updateStats();
+                this.updatePageIndicator();
+                this.setCurrentDate();
+                this.startExchangeRateUpdates();
+
+                console.log('🐔 Poultry Farm Manager Pro v2.0');
+                console.log('📍 Complete poultry management system for 4,000 birds');
+            },
+
+            loadState() {
+                try {
+                    const saved = localStorage.getItem('poultryFarmData');
+                    if (saved) {
+                        const data = JSON.parse(saved);
+                        Object.assign(this.state, data);
+                    }
+                } catch (e) { console.warn('Load state error:', e); }
+            },
+
+            saveState() {
+                try {
+                    localStorage.setItem('poultryFarmData', JSON.stringify(this.state));
+                } catch (e) { console.warn('Save state error:', e); }
+            },
+
+            // ============================================================
+            // EVENTS
+            // ============================================================
+
+            setupEventListeners() {
+                document.getElementById('themeToggle').addEventListener('click', () => this.toggleTheme());
+                document.getElementById('sidebarToggle').addEventListener('click', () => this.toggleSidebar());
+
+                document.getElementById('printBtn').addEventListener('click', () => window.print());
+                document.getElementById('navPrint').addEventListener('click', () => window.print());
+
+                document.getElementById('pdfBtn').addEventListener('click', () => {
+                    showNotification('📄 Use Print → Save as PDF');
+                    window.print();
+                });
+                document.getElementById('navPdf').addEventListener('click', () => {
+                    showNotification('📄 Use Print → Save as PDF');
+                    window.print();
+                });
+
+                document.getElementById('excelBtn').addEventListener('click', () => this.exportAllData());
+
+                document.addEventListener('keydown', (e) => {
+                    if (e.ctrlKey && e.shiftKey && e.key === 'D') { e.preventDefault();
+                        this.navigateTo('dashboard'); }
+                    if (e.ctrlKey && e.shiftKey && e.key === 'P') { e.preventDefault();
+                        window.print(); }
+                    if (e.key === 'Escape') this.closeSidebar();
+                });
+
+                document.addEventListener('click', (e) => {
+                    const sidebar = document.getElementById('sidebar');
+                    const toggle = document.getElementById('sidebarToggle');
+                    if (window.innerWidth <= 768 && sidebar.classList.contains('open') &&
+                        !sidebar.contains(e.target) && !toggle.contains(e.target)) {
+                        this.closeSidebar();
+                    }
+                });
+            },
+
+            // ============================================================
+            // THEME
+            // ============================================================
+
+            setupTheme() {
+                const saved = localStorage.getItem('poultryTheme');
+                if (saved) this.state.theme = saved;
+                else if (window.matchMedia('(prefers-color-scheme: dark)').matches) this.state.theme = 'dark';
+                this.applyTheme();
+            },
+
+            toggleTheme() {
+                this.state.theme = this.state.theme === 'light' ? 'dark' : 'light';
+                this.applyTheme();
+                localStorage.setItem('poultryTheme', this.state.theme);
+            },
+
+            applyTheme() {
+                document.documentElement.setAttribute('data-theme', this.state.theme);
+                const icon = document.querySelector('#themeToggle i');
+                if (icon) icon.className = this.state.theme === 'light' ? 'fas fa-moon' : 'fas fa-sun';
+            },
+
+            // ============================================================
+            // NAVIGATION
+            // ============================================================
+
+            setupNavigation() {
+                document.querySelectorAll('.sidebar-nav a[data-page]').forEach(link => {
+                    link.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        this.navigateTo(link.dataset.page);
+                        this.closeSidebar();
+                    });
+                });
+            },
+
+            navigateTo(pageId) {
+                if (!document.getElementById(pageId)) return;
+                document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+                document.getElementById(pageId).classList.add('active');
+                this.state.currentPage = pageId;
+                document.querySelectorAll('.sidebar-nav li').forEach(li => li.classList.remove('active'));
+                const link = document.querySelector(`.sidebar-nav a[data-page="${pageId}"]`);
+                if (link) link.closest('li').classList.add('active');
+                document.getElementById('pageTitle').textContent = this.pageTitles[pageId] || pageId;
+                this.updatePageIndicator();
+                document.getElementById('workspace').scrollTop = 0;
+                if (pageId === 'dashboard') this.updateStats();
+            },
+
+            getCurrentIndex() { return this.pageOrder.indexOf(this.state.currentPage); },
+
+            goToPrev() {
+                const idx = this.getCurrentIndex();
+                if (idx > 0) this.navigateTo(this.pageOrder[idx - 1]);
+            },
+
+            goToNext() {
+                const idx = this.getCurrentIndex();
+                if (idx < this.pageOrder.length - 1) this.navigateTo(this.pageOrder[idx + 1]);
+            },
+
+            updatePageIndicator() {
+                const idx = this.getCurrentIndex();
+                const total = this.pageOrder.length;
+                document.getElementById('pageIndicator').textContent = (idx + 1) + ' / ' + total;
+                document.getElementById('navPrev').disabled = (idx <= 0);
+                document.getElementById('navNext').disabled = (idx >= total - 1);
+            },
+
+            toggleSidebar() { document.getElementById('sidebar').classList.toggle('open'); },
+            closeSidebar() { document.getElementById('sidebar').classList.remove('open'); },
+
+            setupBottombar() {
+                document.getElementById('navBack').addEventListener('click', () => {
+                    const idx = this.getCurrentIndex();
+                    if (idx > 0) this.navigateTo(this.pageOrder[idx - 1]);
+                });
+                document.getElementById('navPrev').addEventListener('click', () => this.goToPrev());
+                document.getElementById('navNext').addEventListener('click', () => this.goToNext());
+                document.getElementById('navClear').addEventListener('click', () => this.clearAllData());
+            },
+
+            clearAllData() {
+                if (confirm('🗑️ Clear all data? This cannot be undone!')) {
+                    this.state.eggRecords = [];
+                    this.state.eggWeightRecords = [];
+                    this.state.bodyWeightRecords = [];
+                    this.state.mortalityRecords = [];
+                    this.state.feedRecords = [];
+                    this.state.costRecords = [];
+                    this.state.healthRecords = [];
+                    this.state.inventory = [];
+                    this.state.audit = [];
+                    this.state.counter = { egg: 0, eggWeight: 0, bodyWeight: 0, mortality: 0, feed: 0 };
+                    this.saveState();
+                    this.renderAll();
+                    this.updateStats();
+                    showNotification('🗑️ All data cleared');
+                }
+            },
+
+            // ============================================================
+            // DATE
+            // ============================================================
+
+            setCurrentDate() {
+                const now = new Date();
+                const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+                document.getElementById('currentDate').textContent = now.toLocaleDateString('en-US', options);
+
+                const dateInputs = ['eggDate', 'ewDate', 'bwDate', 'mortDate', 'feedDate', 'reportDate', 'costDate',
+                    'healthDate', 'farmStart'
+                ];
+                dateInputs.forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el && !el.value) el.value = now.toISOString().split('T')[0];
+                });
+
+                // Set report date to today
+                const reportDate = document.getElementById('reportDate');
+                if (reportDate) reportDate.value = now.toISOString().split('T')[0];
+            },
+
+            // ============================================================
+            // FORMS
+            // ============================================================
+
+            setupForms() {
+                // Egg Count Form
+                document.getElementById('eggForm').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    this.saveEggRecord();
+                });
+
+                // Egg Weight Form
+                document.getElementById('eggWeightForm').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    this.saveEggWeightRecord();
+                });
+
+                // Body Weight Form
+                document.getElementById('bodyWeightForm').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    this.saveBodyWeightRecord();
+                });
+
+                // Mortality Form
+                document.getElementById('mortalityForm').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    this.saveMortalityRecord();
+                });
+
+                // Feed Form
+                document.getElementById('feedForm').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    this.saveFeedRecord();
+                });
+
+                // Cost Form
+                document.getElementById('cost').querySelector('form').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    this.saveCostRecord();
+                });
+
+                // Health Form
+                document.getElementById('health').querySelector('form').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    this.saveHealthRecord();
+                });
+
+                // Inventory Form
+                document.getElementById('inventory').querySelector('form').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    this.saveInventoryItem();
+                });
+
+                // Settings Form
+                document.getElementById('settings').querySelector('form').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    this.saveSettings();
+                });
+            },
+
+            // ============================================================
+            // EGG COUNT
+            // ============================================================
+
+            saveEggRecord() {
+                const date = document.getElementById('eggDate').value;
+                const count = parseInt(document.getElementById('eggCount').value);
+                const flock = parseInt(document.getElementById('eggFlock').value) || 4000;
+
+                if (!date || !count) {
+                    showNotification('⚠️ Please enter all fields');
+                    return;
+                }
+
+                const rate = ((count / flock) * 100).toFixed(1);
+
+                const record = {
+                    date,
+                    count,
+                    flock,
+                    rate: parseFloat(rate),
+                    createdAt: new Date().toISOString()
+                };
+
+                // Check if date exists
+                const existing = this.state.eggRecords.findIndex(r => r.date === date);
+                if (existing !== -1) {
+                    this.state.eggRecords[existing] = record;
+                } else {
+                    this.state.eggRecords.push(record);
+                }
+
+                this.state.counter.egg++;
+                this.saveState();
+                this.renderEggRecords();
+                this.updateStats();
+                this.addAudit('Egg Count Recorded', 'Production', date, count + ' eggs');
+                showNotification('✅ Egg record saved for ' + date);
+
+                document.getElementById('eggForm').reset();
+                document.getElementById('eggDate').value = date;
+            },
+
+            renderEggRecords() {
+                const tbody = document.getElementById('eggTableBody');
+                if (!tbody) return;
+
+                if (this.state.eggRecords.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="5" class="text-center text-muted">No records</td></tr>';
+                    return;
+                }
+
+                const sorted = [...this.state.eggRecords].sort((a, b) => b.date.localeCompare(a.date));
+                let html = '';
+                sorted.forEach(r => {
+                    html += `
+                        <tr>
+                            <td><strong>${this.formatDate(r.date)}</strong></td>
+                            <td>${r.count}</td>
+                            <td>${r.flock}</td>
+                            <td><span class="status-badge ${r.rate >= 85 ? 'active' : r.rate >= 70 ? 'pending' : 'overdue'}">${r.rate}%</span></td>
+                            <td>
+                                <button class="btn-danger" style="padding:2px 8px;font-size:10px;" onclick="deleteRecord('egg','${r.date}')"><i class="fas fa-trash"></i></button>
+                            </td>
+                        </tr>
+                    `;
+                });
+                tbody.innerHTML = html;
+
+                // Update production rate in form
+                if (sorted.length > 0) {
+                    const latest = sorted[0];
+                    document.getElementById('eggResult').textContent =
+                        `${latest.rate}% | Production: ${latest.count} eggs (${latest.flock} birds)`;
+                }
+            },
+
+            // ============================================================
+            // EGG WEIGHT
+            // ============================================================
+
+            saveEggWeightRecord() {
+                const date = document.getElementById('ewDate').value;
+                const weight = parseFloat(document.getElementById('ewWeight').value);
+                const grade = document.getElementById('ewGrade').value;
+
+                if (!date || !weight) {
+                    showNotification('⚠️ Please enter all fields');
+                    return;
+                }
+
+                let quality = '';
+                if (weight >= 60) quality = '✅ Grade A - Premium';
+                else if (weight >= 50) quality = '✅ Grade B - Good';
+                else quality = '⚠️ Grade C - Needs Improvement';
+
+                const record = {
+                    date,
+                    weight,
+                    grade,
+                    quality,
+                    createdAt: new Date().toISOString()
+                };
+
+                const existing = this.state.eggWeightRecords.findIndex(r => r.date === date);
+                if (existing !== -1) {
+                    this.state.eggWeightRecords[existing] = record;
+                } else {
+                    this.state.eggWeightRecords.push(record);
+                }
+
+                this.state.counter.eggWeight++;
+                this.saveState();
+                this.renderEggWeightRecords();
+                this.updateStats();
+                this.addAudit('Egg Weight Recorded', 'Production', date, weight + 'g');
+                showNotification('✅ Egg weight record saved');
+
+                document.getElementById('ewResult').textContent = quality;
+                document.getElementById('eggWeightForm').reset();
+                document.getElementById('ewDate').value = date;
+            },
+
+            renderEggWeightRecords() {
+                const tbody = document.getElementById('ewTableBody');
+                if (!tbody) return;
+
+                if (this.state.eggWeightRecords.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="5" class="text-center text-muted">No records</td></tr>';
+                    return;
+                }
+
+                const sorted = [...this.state.eggWeightRecords].sort((a, b) => b.date.localeCompare(a.date));
+                let html = '';
+                sorted.forEach(r => {
+                    const statusClass = r.weight >= 60 ? 'active' : r.weight >= 50 ? 'pending' : 'overdue';
+                    html += `
+                        <tr>
+                            <td><strong>${this.formatDate(r.date)}</strong></td>
+                            <td>${r.weight}</td>
+                            <td>${r.grade}</td>
+                            <td><span class="status-badge ${statusClass}">${r.quality}</span></td>
+                            <td>
+                                <button class="btn-danger" style="padding:2px 8px;font-size:10px;" onclick="deleteRecord('eggWeight','${r.date}')"><i class="fas fa-trash"></i></button>
+                            </td>
+                        </tr>
+                    `;
+                });
+                tbody.innerHTML = html;
+            },
+
+            // ============================================================
+            // BODY WEIGHT
+            // ============================================================
+
+            saveBodyWeightRecord() {
+                const date = document.getElementById('bwDate').value;
+                const weight = parseFloat(document.getElementById('bwWeight').value);
+                const age = parseInt(document.getElementById('bwAge').value);
+
+                if (!date || !weight || !age) {
+                    showNotification('⚠️ Please enter all fields');
+                    return;
+                }
+
+                let status = '';
+                if (age >= 20 && age <= 26 && weight >= 1.8 && weight <= 2.0) {
+                    status = '✅ Healthy - On Target';
+                } else if (weight < 1.7) {
+                    status = '⚠️ Underweight - Check Nutrition';
+                } else if (weight > 2.1) {
+                    status = '⚠️ Overweight - Monitor Feed';
+                } else {
+                    status = '✅ Acceptable Range';
+                }
+
+                const record = {
+                    date,
+                    weight,
+                    age,
+                    status,
+                    createdAt: new Date().toISOString()
+                };
+
+                const existing = this.state.bodyWeightRecords.findIndex(r => r.date === date);
+                if (existing !== -1) {
+                    this.state.bodyWeightRecords[existing] = record;
+                } else {
+                    this.state.bodyWeightRecords.push(record);
+                }
+
+                this.state.counter.bodyWeight++;
+                this.saveState();
+                this.renderBodyWeightRecords();
+                this.updateStats();
+                this.addAudit('Body Weight Recorded', 'Health', date, weight + 'kg');
+                showNotification('✅ Body weight record saved');
+
+                document.getElementById('bwResult').textContent = status;
+                document.getElementById('bodyWeightForm').reset();
+                document.getElementById('bwDate').value = date;
+            },
+
+            renderBodyWeightRecords() {
+                const tbody = document.getElementById('bwTableBody');
+                if (!tbody) return;
+
+                if (this.state.bodyWeightRecords.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="5" class="text-center text-muted">No records</td></tr>';
+                    return;
+                }
+
+                const sorted = [...this.state.bodyWeightRecords].sort((a, b) => b.date.localeCompare(a.date));
+                let html = '';
+                sorted.forEach(r => {
+                    const statusClass = r.status.includes('Healthy') ? 'active' : 'pending';
+                    html += `
+                        <tr>
+                            <td><strong>${this.formatDate(r.date)}</strong></td>
+                            <td>${r.weight}</td>
+                            <td>${r.age}</td>
+                            <td><span class="status-badge ${statusClass}">${r.status}</span></td>
+                            <td>
+                                <button class="btn-danger" style="padding:2px 8px;font-size:10px;" onclick="deleteRecord('bodyWeight','${r.date}')"><i class="fas fa-trash"></i></button>
+                            </td>
+                        </tr>
+                    `;
+                });
+                tbody.innerHTML = html;
+            },
+
+            // ============================================================
+            // MORTALITY
+            // ============================================================
+
+            saveMortalityRecord() {
+                const date = document.getElementById('mortDate').value;
+                const count = parseInt(document.getElementById('mortCount').value);
+                const cause = document.getElementById('mortCause').value;
+
+                if (!date || !count) {
+                    showNotification('⚠️ Please enter all fields');
+                    return;
+                }
+
+                // Calculate cumulative mortality
+                const totalMortality = this.state.mortalityRecords.reduce((sum, r) => sum + r.count, 0) + count;
+                const rate = ((totalMortality / 4000) * 100).toFixed(2);
+
+                const record = {
+                    date,
+                    count,
+                    cause,
+                    cumulative: totalMortality,
+                    rate: parseFloat(rate),
+                    createdAt: new Date().toISOString()
+                };
+
+                const existing = this.state.mortalityRecords.findIndex(r => r.date === date);
+                if (existing !== -1) {
+                    this.state.mortalityRecords[existing] = record;
+                } else {
+                    this.state.mortalityRecords.push(record);
+                }
+
+                this.state.counter.mortality++;
+                this.saveState();
+                this.renderMortalityRecords();
+                this.updateStats();
+                this.addAudit('Mortality Recorded', 'Health', date, count + ' birds');
+                showNotification('✅ Mortality record saved');
+
+                document.getElementById('mortResult').textContent =
+                    `${rate}% | Cumulative: ${totalMortality} birds`;
+                document.getElementById('mortalityForm').reset();
+                document.getElementById('mortDate').value = date;
+            },
+
+            renderMortalityRecords() {
+                const tbody = document.getElementById('mortTableBody');
+                if (!tbody) return;
+
+                if (this.state.mortalityRecords.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="5" class="text-center text-muted">No records</td></tr>';
+                    return;
+                }
+
+                const sorted = [...this.state.mortalityRecords].sort((a, b) => b.date.localeCompare(a.date));
+                let html = '';
+                sorted.forEach(r => {
+                    const statusClass = r.rate < 2 ? 'active' : r.rate < 5 ? 'pending' : 'overdue';
+                    html += `
+                        <tr>
+                            <td><strong>${this.formatDate(r.date)}</strong></td>
+                            <td>${r.count}</td>
+                            <td>${r.cause}</td>
+                            <td><span class="status-badge ${statusClass}">${r.rate}%</span></td>
+                            <td>
+                                <button class="btn-danger" style="padding:2px 8px;font-size:10px;" onclick="deleteRecord('mortality','${r.date}')"><i class="fas fa-trash"></i></button>
+                            </td>
+                        </tr>
+                    `;
+                });
+                tbody.innerHTML = html;
+            },
+
+            // ============================================================
+            // FEED
+            // ============================================================
+
+            saveFeedRecord() {
+                const date = document.getElementById('feedDate').value;
+                const amount = parseFloat(document.getElementById('feedAmount').value);
+                const type = document.getElementById('feedType').value;
+                const cost = parseFloat(document.getElementById('feedCost').value) || 0;
+
+                if (!date || !amount) {
+                    showNotification('⚠️ Please enter all fields');
+                    return;
+                }
+
+                const totalCost = amount * cost;
+
+                // Calculate FCR (Feed Conversion Ratio)
+                // Find egg count for same date
+                const eggRecord = this.state.eggRecords.find(r => r.date === date);
+                const eggs = eggRecord ? eggRecord.count : 0;
+                const fcr = eggs > 0 ? (amount / eggs) : 0;
+
+                const record = {
+                    date,
+                    amount,
+                    type,
+                    costPerKg: cost,
+                    totalCost,
+                    eggs,
+                    fcr: parseFloat(fcr.toFixed(3)),
+                    createdAt: new Date().toISOString()
+                };
+
+                const existing = this.state.feedRecords.findIndex(r => r.date === date);
+                if (existing !== -1) {
+                    this.state.feedRecords[existing] = record;
+                } else {
+                    this.state.feedRecords.push(record);
+                }
+
+                this.state.counter.feed++;
+                this.saveState();
+                this.renderFeedRecords();
+                this.updateStats();
+                this.addAudit('Feed Recorded', 'Feed', date, amount + 'kg');
+                showNotification('✅ Feed record saved');
+
+                document.getElementById('feedResult').textContent =
+                    `${amount} kg | FCR: ${fcr.toFixed(2)} | Cost: ETB ${totalCost.toFixed(2)}`;
+                document.getElementById('feedForm').reset();
+                document.getElementById('feedDate').value = date;
+            },
+
+            renderFeedRecords() {
+                const tbody = document.getElementById('feedTableBody');
+                if (!tbody) return;
+
+                if (this.state.feedRecords.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="5" class="text-center text-muted">No records</td></tr>';
+                    return;
+                }
+
+                const sorted = [...this.state.feedRecords].sort((a, b) => b.date.localeCompare(a.date));
+                let html = '';
+                sorted.forEach(r => {
+                    html += `
+                        <tr>
+                            <td><strong>${this.formatDate(r.date)}</strong></td>
+                            <td>${r.amount}</td>
+                            <td>${r.type}</td>
+                            <td>ETB ${r.totalCost.toFixed(2)}</td>
+                            <td>
+                                <button class="btn-danger" style="padding:2px 8px;font-size:10px;" onclick="deleteRecord('feed','${r.date}')"><i class="fas fa-trash"></i></button>
+                            </td>
+                        </tr>
+                    `;
+                });
+                tbody.innerHTML = html;
+            },
+
+            // ============================================================
+            // COST TRACKING
+            // ============================================================
+
+            saveCostRecord() {
+                const date = document.getElementById('costDate').value;
+                const category = document.getElementById('costCategory').value;
+                const amount = parseFloat(document.getElementById('costAmount').value);
+                const description = document.getElementById('costDesc').value || '';
+
+                if (!date || !amount) {
+                    showNotification('⚠️ Please enter all fields');
+                    return;
+                }
+
+                const record = {
+                    date,
+                    category,
+                    amount,
+                    description,
+                    createdAt: new Date().toISOString()
+                };
+
+                this.state.costRecords.push(record);
+                this.saveState();
+                this.calculateCostSummary();
+                this.addAudit('Cost Recorded', 'Finance', date, category + ': ETB ' + amount);
+                showNotification('✅ Cost recorded');
+
+                document.getElementById('costForm').reset();
+                document.getElementById('costDate').value = date;
+            },
+
+            calculateCostSummary() {
+                const total = this.state.costRecords.reduce((sum, r) => sum + r.amount, 0);
+                const count = this.state.costRecords.length;
+                const avg = count > 0 ? total / count : 0;
+
+                document.getElementById('costResult').textContent =
+                    `Total Costs: ETB ${total.toFixed(2)} | Average: ETB ${avg.toFixed(2)}/day`;
+            },
+
+            // ============================================================
+            // HEALTH RECORDS
+            // ============================================================
+
+            saveHealthRecord() {
+                const date = document.getElementById('healthDate').value;
+                const type = document.getElementById('healthType').value;
+                const treatment = document.getElementById('healthTreatment').value;
+                const status = document.getElementById('healthStatus').value;
+
+                if (!date || !treatment) {
+                    showNotification('⚠️ Please enter all fields');
+                    return;
+                }
+
+                const record = {
+                    date,
+                    type,
+                    treatment,
+                    status,
+                    createdAt: new Date().toISOString()
+                };
+
+                this.state.healthRecords.push(record);
+                this.saveState();
+                this.addAudit('Health Recorded', 'Health', date, type + ': ' + treatment);
+                showNotification('✅ Health record saved');
+
+                document.getElementById('health').querySelector('form').reset();
+                document.getElementById('healthDate').value = date;
+            },
+
+            // ============================================================
+            // INVENTORY
+            // ============================================================
+
+            saveInventoryItem() {
+                const code = document.getElementById('invCode').value;
+                const name = document.getElementById('invName').value;
+                const category = document.getElementById('invCategory').value;
+                const qty = parseInt(document.getElementById('invQty').value);
+                const unit = document.getElementById('invUnit').value;
+
+                if (!name || !qty) {
+                    showNotification('⚠️ Please enter all fields');
+                    return;
+                }
+
+                const item = {
+                    code,
+                    name,
+                    category,
+                    qty,
+                    unit,
+                    createdAt: new Date().toISOString()
+                };
+
+                const existing = this.state.inventory.findIndex(i => i.code === code);
+                if (existing !== -1) {
+                    this.state.inventory[existing] = item;
+                } else {
+                    this.state.inventory.push(item);
+                }
+
+                this.saveState();
+                this.addAudit('Inventory Item Added', 'Inventory', code, name);
+                showNotification('✅ Inventory item saved');
+
+                document.getElementById('inventory').querySelector('form').reset();
+                document.getElementById('invCode').value = 'INV-' + String(this.state.inventory.length + 1).padStart(3,
+                '0');
+            },
+
+            // ============================================================
+            // SETTINGS
+            // ============================================================
+
+            saveSettings() {
+                const farmName = document.getElementById('farmName').value;
+                const flock = parseInt(document.getElementById('farmFlock').value);
+                const start = document.getElementById('farmStart').value;
+                const currency = document.getElementById('farmCurrency').value;
+
+                this.state.settings = { farmName, flock, start, currency };
+                this.saveState();
+                showNotification('✅ Settings saved');
+                this.updateStats();
+            },
+
+            // ============================================================
+            // REPORTS
+            // ============================================================
+
+            generateDailyReport() {
+                const date = document.getElementById('reportDate').value;
+                if (!date) {
+                    showNotification('⚠️ Please select a date');
+                    return;
+                }
+
+                const egg = this.state.eggRecords.find(r => r.date === date);
+                const eggWeight = this.state.eggWeightRecords.find(r => r.date === date);
+                const bodyWeight = this.state.bodyWeightRecords.find(r => r.date === date);
+                const mortality = this.state.mortalityRecords.find(r => r.date === date);
+                const feed = this.state.feedRecords.find(r => r.date === date);
+
+                const container = document.getElementById('dailyReportContent');
+                let html = `<h4>📊 Daily Report - ${this.formatDate(date)}</h4>`;
+                html += `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:10px;">`;
+
+                html += `<div style="background:var(--bg-card);padding:12px;border-radius:6px;border:2px solid var(--border);text-align:center;">
+                    <div style="font-size:10px;color:var(--text-light);">🥚 Eggs</div>
+                    <div style="font-size:20px;font-weight:800;color:#FF6B35;">${egg ? egg.count : 'N/A'}</div>
+                    ${egg ? `<div style="font-size:10px;color:${egg.rate >= 85 ? '#2ECC71' : '#F39C12'};">${egg.rate}% production</div>` : ''}
+                </div>`;
+
+                html += `<div style="background:var(--bg-card);padding:12px;border-radius:6px;border:2px solid var(--border);text-align:center;">
+                    <div style="font-size:10px;color:var(--text-light);">⚖️ Egg Weight</div>
+                    <div style="font-size:20px;font-weight:800;color:#2ECC71;">${eggWeight ? eggWeight.weight + 'g' : 'N/A'}</div>
+                    ${eggWeight ? `<div style="font-size:10px;color:${eggWeight.weight >= 60 ? '#2ECC71' : '#F39C12'};">${eggWeight.grade}</div>` : ''}
+                </div>`;
+
+                html += `<div style="background:var(--bg-card);padding:12px;border-radius:6px;border:2px solid var(--border);text-align:center;">
+                    <div style="font-size:10px;color:var(--text-light);">🐔 Body Weight</div>
+                    <div style="font-size:20px;font-weight:800;color:#3498DB;">${bodyWeight ? bodyWeight.weight + 'kg' : 'N/A'}</div>
+                    ${bodyWeight ? `<div style="font-size:10px;color:${bodyWeight.status.includes('Healthy') ? '#2ECC71' : '#E74C3C'};">${bodyWeight.status}</div>` : ''}
+                </div>`;
+
+                html += `<div style="background:var(--bg-card);padding:12px;border-radius:6px;border:2px solid var(--border);text-align:center;">
+                    <div style="font-size:10px;color:var(--text-light);">💀 Mortality</div>
+                    <div style="font-size:20px;font-weight:800;color:#E74C3C;">${mortality ? mortality.count : 'N/A'}</div>
+                    ${mortality ? `<div style="font-size:10px;color:${mortality.rate < 2 ? '#2ECC71' : '#E74C3C'};">${mortality.rate}% rate</div>` : ''}
+                </div>`;
+
+                html += `<div style="background:var(--bg-card);padding:12px;border-radius:6px;border:2px solid var(--border);text-align:center;">
+                    <div style="font-size:10px;color:var(--text-light);">🌾 Feed</div>
+                    <div style="font-size:20px;font-weight:800;color:#F39C12;">${feed ? feed.amount + 'kg' : 'N/A'}</div>
+                    ${feed ? `<div style="font-size:10px;color:var(--text-light);">FCR: ${feed.fcr.toFixed(2)}</div>` : ''}
+                </div>`;
+
+                html += `</div>`;
+
+                // Summary
+                const hasAll = egg && eggWeight && bodyWeight && mortality && feed;
+                if (hasAll) {
+                    const fcr = feed.fcr || 0;
+                    const mortalityRate = mortality.rate || 0;
+                    html += `<div style="margin-top:12px;padding:12px;background:${mortalityRate < 2 ? 'rgba(46,204,113,0.1)' : 'rgba(231,76,60,0.1)'};border-radius:6px;border:2px solid ${mortalityRate < 2 ? '#2ECC71' : '#E74C3C'};">
+                        <strong>Overall Status: </strong>
+                        ${mortalityRate < 2 && fcr < 2.5 ? '✅ Flock is performing well!' : 
+                          mortalityRate < 2 ? '⚠️ Feed efficiency needs attention' : 
+                          '⚠️ Mortality rate is high - check health protocols'}
+                    </div>`;
+                }
+
+                container.innerHTML = html;
+                showNotification('📊 Report generated for ' + date);
+            },
+
+            generateMonthlyReport() {
+                const month = parseInt(document.getElementById('monthSelect').value);
+                const year = parseInt(document.getElementById('monthYear').value);
+
+                const startDate = `${year}-${String(month + 1).padStart(2, '0')}-01`;
+                const endDate = `${year}-${String(month + 1).padStart(2, '0')}-${new Date(year, month + 1, 0).getDate()}`;
+
+                const eggRecords = this.state.eggRecords.filter(r => r.date >= startDate && r.date <= endDate);
+                const feedRecords = this.state.feedRecords.filter(r => r.date >= startDate && r.date <= endDate);
+                const mortalityRecords = this.state.mortalityRecords.filter(r => r.date >= startDate && r.date <= endDate);
+
+                const totalEggs = eggRecords.reduce((sum, r) => sum + r.count, 0);
+                const totalFeed = feedRecords.reduce((sum, r) => sum + r.amount, 0);
+                const totalMortality = mortalityRecords.reduce((sum, r) => sum + r.count, 0);
+                const avgRate = eggRecords.length > 0 ? (totalEggs / (eggRecords.length * 4000) * 100) : 0;
+
+                const container = document.getElementById('monthlyReportContent');
+                const monthName = new Date(year, month).toLocaleString('en-US', { month: 'long' });
+
+                let html = `<h4>📊 Monthly Report - ${monthName} ${year}</h4>`;
+                html += `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:10px;">`;
+
+                html += `<div style="background:var(--bg-card);padding:12px;border-radius:6px;border:2px solid var(--border);text-align:center;">
+                    <div style="font-size:10px;color:var(--text-light);">🥚 Total Eggs</div>
+                    <div style="font-size:20px;font-weight:800;color:#FF6B35;">${totalEggs.toLocaleString()}</div>
+                    <div style="font-size:10px;color:var(--text-light);">${eggRecords.length} days</div>
+                </div>`;
+
+                html += `<div style="background:var(--bg-card);padding:12px;border-radius:6px;border:2px solid var(--border);text-align:center;">
+                    <div style="font-size:10px;color:var(--text-light);">📊 Avg Production</div>
+                    <div style="font-size:20px;font-weight:800;color:#D4A017;">${avgRate.toFixed(1)}%</div>
+                    <div style="font-size:10px;color:${avgRate >= 85 ? '#2ECC71' : '#F39C12'};">${avgRate >= 85 ? 'Good' : 'Needs Improvement'}</div>
+                </div>`;
+
+                html += `<div style="background:var(--bg-card);padding:12px;border-radius:6px;border:2px solid var(--border);text-align:center;">
+                    <div style="font-size:10px;color:var(--text-light);">🌾 Total Feed</div>
+                    <div style="font-size:20px;font-weight:800;color:#F39C12;">${totalFeed.toFixed(1)} kg</div>
+                    <div style="font-size:10px;color:var(--text-light);">${feedRecords.length} days</div>
+                </div>`;
+
+                html += `<div style="background:var(--bg-card);padding:12px;border-radius:6px;border:2px solid var(--border);text-align:center;">
+                    <div style="font-size:10px;color:var(--text-light);">💀 Mortality</div>
+                    <div style="font-size:20px;font-weight:800;color:#E74C3C;">${totalMortality}</div>
+                    <div style="font-size:10px;color:${totalMortality / 4000 * 100 < 2 ? '#2ECC71' : '#E74C3C'};">${(totalMortality / 4000 * 100).toFixed(2)}% rate</div>
+                </div>`;
+
+                html += `</div>`;
+
+                // FCR
+                if (feedRecords.length > 0 && eggRecords.length > 0) {
+                    const fcr = totalFeed / totalEggs;
+                    html += `<div style="margin-top:12px;padding:12px;background:var(--bg);border-radius:6px;border:2px solid var(--border);">
+                        <strong>Feed Conversion Ratio (FCR): </strong>
+                        <span style="font-size:18px;font-weight:800;color:${fcr < 2.5 ? '#2ECC71' : '#E74C3C'};">${fcr.toFixed(3)}</span>
+                        ${fcr < 2.5 ? '✅ Excellent efficiency' : '⚠️ Needs improvement'}
+                    </div>`;
+                }
+
+                container.innerHTML = html;
+                showNotification(`📊 Monthly report generated for ${monthName} ${year}`);
+            },
+
+            // ============================================================
+            // EXCHANGE RATES
+            // ============================================================
+
+            startExchangeRateUpdates() {
+                this.updateExchangeRates();
+                setInterval(() => this.updateExchangeRates(), 30000);
+            },
+
+            updateExchangeRates() {
+                const etbBase = 185.70;
+                const slsBase = 11000.50;
+                const etbChange = (Math.random() * 4) - 2;
+                const slsChange = (Math.random() * 40) - 20;
+                const etbNew = (etbBase + etbChange).toFixed(2);
+                const slsNew = (slsBase + slsChange).toFixed(2);
+
+                const rateElements = ['etbRate', 'exchangeEtb'];
+                rateElements.forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) el.textContent = etbNew;
+                });
+
+                const slsElements = ['slsRate', 'exchangeSls'];
+                slsElements.forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) el.textContent = slsNew;
+                });
+
+                const exchangeRate = (1 / parseFloat(etbNew)).toFixed(5);
+                const exchangeEl = document.getElementById('exchangeRate');
+                if (exchangeEl) exchangeEl.textContent = exchangeRate;
+
+                const usdEtbEl = document.getElementById('exchangeUsdEtb');
+                if (usdEtbEl) usdEtbEl.textContent = exchangeRate;
+
+                // Update change indicators
+                document.querySelectorAll('.rate-card .change').forEach(el => {
+                    if (el) {
+                        const isUp = Math.random() > 0.4;
+                        el.textContent = isUp ? '▲ +' + (Math.random() * 2 + 0.5).toFixed(1) + '%' : '▼ -' + (Math
+                            .random() * 2 + 0.5).toFixed(1) + '%';
+                        el.className = `change ${isUp ? 'up' : 'down'}`;
+                    }
+                });
+            },
+
+            // ============================================================
+            // UTILITY FUNCTIONS
+            // ============================================================
+
+            formatDate(dateStr) {
+                const parts = dateStr.split('-');
+                return `${parts[2]}/${parts[1]}/${parts[0]}`;
+            },
+
+            addAudit(action, module, reference, description) {
+                const audit = {
+                    id: 'AUD-' + Date.now(),
+                    timestamp: new Date().toISOString(),
+                    user: 'Farm Manager',
+                    action,
+                    module,
+                    reference: reference || 'N/A',
+                    description: description || '',
+                };
+                this.state.audit.push(audit);
+                if (this.state.audit.length > 200) this.state.audit.shift();
+                this.saveState();
+                this.addRecentActivity(action, module);
+            },
+
+            addRecentActivity(action, module) {
+                const container = document.getElementById('recentActivities');
+                if (!container) return;
+
+                const muted = container.querySelector('.text-muted');
+                if (muted) muted.remove();
+
+                const div = document.createElement('div');
+                div.className = 'recent-item';
+                div.style.cssText =
+                    'display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--border);font-size:12px;';
+                div.innerHTML = `
+                    <span><strong>${action}</strong> - ${module}</span>
+                    <span style="color:var(--text-light);font-size:10px;">${new Date().toLocaleTimeString()}</span>
+                `;
+                container.prepend(div);
+
+                // Keep only last 15
+                while (container.children.length > 15) {
+                    container.removeChild(container.lastChild);
+                }
+            },
+
+            // ============================================================
+            // STATS
+            // ============================================================
+
+            updateStats() {
+                const today = new Date().toISOString().split('T')[0];
+
+                // Today's eggs
+                const todayEgg = this.state.eggRecords.find(r => r.date === today);
+                document.getElementById('todayEggs').textContent = todayEgg ? todayEgg.count : 0;
+
+                // Monthly eggs
+                const month = today.substring(0, 7);
+                const monthEggs = this.state.eggRecords.filter(r => r.date.startsWith(month));
+                const totalMonthEggs = monthEggs.reduce((sum, r) => sum + r.count, 0);
+                document.getElementById('monthEggs').textContent = totalMonthEggs;
+
+                // Avg egg weight (last 7 days)
+                const sortedEggWeight = [...this.state.eggWeightRecords].sort((a, b) => b.date.localeCompare(a.date));
+                const last7 = sortedEggWeight.slice(0, 7);
+                const avgW = last7.length > 0 ? (last7.reduce((s, r) => s + r.weight, 0) / last7.length) : 0;
+                document.getElementById('avgEggWeight').innerHTML = `${avgW.toFixed(1)} <small>g</small>`;
+
+                // Mortality rate
+                const totalMortality = this.state.mortalityRecords.reduce((sum, r) => sum + r.count, 0);
+                const rate = (totalMortality / 4000) * 100;
+                document.getElementById('mortalityRate').innerHTML = `${rate.toFixed(2)} <small>%</small>`;
+
+                // Today's feed
+                const todayFeed = this.state.feedRecords.find(r => r.date === today);
+                document.getElementById('todayFeed').innerHTML = `${todayFeed ? todayFeed.amount : 0} <small>kg</small>`;
+
+                // Total eggs
+                const totalEggs = this.state.eggRecords.reduce((sum, r) => sum + r.count, 0);
+                document.getElementById('totalEggs').textContent = totalEggs.toLocaleString();
+
+                // Update egg production rate in form
+                if (this.state.eggRecords.length > 0) {
+                    const latest = [...this.state.eggRecords].sort((a, b) => b.date.localeCompare(a.date))[0];
+                    const rateDisplay = ((latest.count / latest.flock) * 100).toFixed(1);
+                    document.getElementById('eggResult').textContent =
+                        `${rateDisplay}% | Production: ${latest.count} eggs (${latest.flock} birds)`;
+                }
+            },
+
+            // ============================================================
+            // RENDER ALL
+            // ============================================================
+
+            renderAll() {
+                this.renderEggRecords();
+                this.renderEggWeightRecords();
+                this.renderBodyWeightRecords();
+                this.renderMortalityRecords();
+                this.renderFeedRecords();
+                this.renderAllRecords();
+                this.calculateCostSummary();
+                this.updateStats();
+            },
+
+            renderAllRecords() {
+                const tbody = document.getElementById('allRecordsBody');
+                if (!tbody) return;
+
+                // Get all unique dates
+                const allDates = new Set();
+                this.state.eggRecords.forEach(r => allDates.add(r.date));
+                this.state.eggWeightRecords.forEach(r => allDates.add(r.date));
+                this.state.bodyWeightRecords.forEach(r => allDates.add(r.date));
+                this.state.mortalityRecords.forEach(r => allDates.add(r.date));
+                this.state.feedRecords.forEach(r => allDates.add(r.date));
+
+                const dates = Array.from(allDates).sort((a, b) => b.localeCompare(a));
+
+                if (dates.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="7" class="text-center text-muted">No records</td></tr>';
+                    return;
+                }
+
+                let html = '';
+                dates.forEach(date => {
+                    const egg = this.state.eggRecords.find(r => r.date === date);
+                    const eggWeight = this.state.eggWeightRecords.find(r => r.date === date);
+                    const bodyWeight = this.state.bodyWeightRecords.find(r => r.date === date);
+                    const mortality = this.state.mortalityRecords.find(r => r.date === date);
+                    const feed = this.state.feedRecords.find(r => r.date === date);
+
+                    html += `
+                        <tr>
+                            <td><strong>${this.formatDate(date)}</strong></td>
+                            <td>${egg ? egg.count : '-'}</td>
+                            <td>${eggWeight ? eggWeight.weight : '-'}</td>
+                            <td>${bodyWeight ? bodyWeight.weight : '-'}</td>
+                            <td>${mortality ? mortality.count : '-'}</td>
+                            <td>${feed ? feed.amount : '-'}</td>
+                            <td>
+                                <button class="btn-danger" style="padding:2px 8px;font-size:10px;" onclick="deleteRecord('all','${date}')"><i class="fas fa-trash"></i></button>
+                            </td>
+                        </tr>
+                    `;
+                });
+                tbody.innerHTML = html;
+            },
+
+            // ============================================================
+            // DELETE RECORD
+            // ============================================================
+
+            deleteRecord(type, date) {
+                if (!confirm(`Delete record for ${date}?`)) return;
+
+                switch (type) {
+                    case 'egg':
+                        this.state.eggRecords = this.state.eggRecords.filter(r => r.date !== date);
+                        break;
+                    case 'eggWeight':
+                        this.state.eggWeightRecords = this.state.eggWeightRecords.filter(r => r.date !== date);
+                        break;
+                    case 'bodyWeight':
+                        this.state.bodyWeightRecords = this.state.bodyWeightRecords.filter(r => r.date !== date);
+                        break;
+                    case 'mortality':
+                        this.state.mortalityRecords = this.state.mortalityRecords.filter(r => r.date !== date);
+                        break;
+                    case 'feed':
+                        this.state.feedRecords = this.state.feedRecords.filter(r => r.date !== date);
+                        break;
+                    case 'all':
+                        this.state.eggRecords = this.state.eggRecords.filter(r => r.date !== date);
+                        this.state.eggWeightRecords = this.state.eggWeightRecords.filter(r => r.date !== date);
+                        this.state.bodyWeightRecords = this.state.bodyWeightRecords.filter(r => r.date !== date);
+                        this.state.mortalityRecords = this.state.mortalityRecords.filter(r => r.date !== date);
+                        this.state.feedRecords = this.state.feedRecords.filter(r => r.date !== date);
+                        break;
+                }
+
+                this.saveState();
+                this.renderAll();
+                this.updateStats();
+                showNotification('🗑️ Record deleted for ' + date);
+            },
+
+            // ============================================================
+            // EXPORTS
+            // ============================================================
+
+            exportAllData() {
+                if (this.state.eggRecords.length === 0 && this.state.feedRecords.length === 0) {
+                    showNotification('⚠️ No data to export');
+                    return;
+                }
+
+                let csv = '🐔 Poultry Farm Manager - Data Export\n';
+                csv += 'Export Date: ' + new Date().toLocaleString() + '\n\n';
+
+                csv += '--- Egg Count ---\n';
+                csv += 'Date,Egg Count,Flock Size,Production Rate\n';
+                this.state.eggRecords.forEach(r => {
+                    csv += `${r.date},${r.count},${r.flock},${r.rate}\n`;
+                });
+
+                csv += '\n--- Egg Weight ---\n';
+                csv += 'Date,Weight (g),Grade,Quality\n';
+                this.state.eggWeightRecords.forEach(r => {
+                    csv += `${r.date},${r.weight},${r.grade},"${r.quality}"\n`;
+                });
+
+                csv += '\n--- Body Weight ---\n';
+                csv += 'Date,Weight (kg),Age (weeks),Status\n';
+                this.state.bodyWeightRecords.forEach(r => {
+                    csv += `${r.date},${r.weight},${r.age},"${r.status}"\n`;
+                });
+
+                csv += '\n--- Mortality ---\n';
+                csv += 'Date,Mortality,Cause,Cumulative,Rate\n';
+                this.state.mortalityRecords.forEach(r => {
+                    csv += `${r.date},${r.count},${r.cause},${r.cumulative},${r.rate}\n`;
+                });
+
+                csv += '\n--- Feed Consumption ---\n';
+                csv += 'Date,Amount (kg),Type,Cost per kg,Total Cost,FCR\n';
+                this.state.feedRecords.forEach(r => {
+                    csv += `${r.date},${r.amount},${r.type},${r.costPerKg},${r.totalCost},${r.fcr}\n`;
+                });
+
+                this.downloadFile(csv, 'Poultry_Farm_Data.csv', 'text/csv');
+                showNotification('📊 Data exported to CSV');
+            },
+
+            downloadFile(content, filename, mimeType) {
+                const blob = new Blob([content], { type: mimeType });
+                const link = document.createElement('a');
+                link.href = URL.createObjectURL(blob);
+                link.download = filename;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                URL.revokeObjectURL(link.href);
+            },
+
+            // ============================================================
+            // BACKUP
+            // ============================================================
+
+            createBackup() {
+                const data = JSON.stringify(this.state, null, 2);
+                const blob = new Blob([data], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'PoultryFarm_Backup_' + new Date().toISOString().split('T')[0] + '.json';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+
+                document.getElementById('backupStatus').innerHTML =
+                    '<p style="color:#2ECC71;">✅ Backup created successfully at ' + new Date().toLocaleString() + '</p>';
+                this.addAudit('Backup Created', 'System', 'Backup', 'Database backup created');
+                showNotification('💾 Backup created successfully');
+            },
+
+            restoreBackup() {
+                const input = document.createElement('input');
+                input.type = 'file';
+                input.accept = '.json';
+                input.onchange = (e) => {
+                    const file = e.target.files[0];
+                    if (!file) return;
+                    const reader = new FileReader();
+                    reader.onload = (event) => {
+                        try {
+                            const data = JSON.parse(event.target.result);
+                            if (confirm('Restore backup? This will replace all current data.')) {
+                                Object.assign(this.state, data);
+                                this.saveState();
+                                this.renderAll();
+                                this.updateStats();
+                                document.getElementById('backupStatus').innerHTML =
+                                    '<p style="color:#2ECC71;">✅ Backup restored successfully at ' + new Date()
+                                    .toLocaleString() + '</p>';
+                                this.addAudit('Backup Restored', 'System', 'Backup', 'Database restored from backup');
+                                showNotification('✅ Backup restored successfully');
+                            }
+                        } catch (err) {
+                            showNotification('❌ Invalid backup file');
+                        }
+                    };
+                    reader.readAsText(file);
+                };
+                input.click();
+            },
+
+            // ============================================================
+            // SAMPLE DATA
+            // ============================================================
+
+            generateSampleData() {
+                if (this.state.eggRecords.length > 0) {
+                    if (!confirm('This will add sample data. Continue?')) return;
+                }
+
+                const today = new Date();
+                const sampleData = [];
+
+                // Generate 30 days of sample data
+                for (let i = 29; i >= 0; i--) {
+                    const date = new Date(today);
+                    date.setDate(date.getDate() - i);
+                    const dateStr = date.toISOString().split('T')[0];
+
+                    const baseEggs = 3200 + Math.floor(Math.random() * 400) - 200;
+                    const eggWeight = 60 + Math.random() * 5;
+                    const bodyWeight = 1.80 + Math.random() * 0.15;
+                    const mortality = Math.floor(Math.random() * 8);
+                    const feed = 420 + Math.random() * 60;
+
+                    sampleData.push({
+                        date: dateStr,
+                        eggs: baseEggs,
+                        eggWeight: parseFloat(eggWeight.toFixed(1)),
+                        bodyWeight: parseFloat(bodyWeight.toFixed(2)),
+                        mortality: mortality,
+                        feed: parseFloat(feed.toFixed(1)),
+                        flock: 4000
+                    });
+                }
+
+                // Add sample data to records
+                sampleData.forEach(d => {
+                    // Egg records
+                    const eggRecord = {
+                        date: d.date,
+                        count: d.eggs,
+                        flock: d.flock,
+                        rate: parseFloat(((d.eggs / d.flock) * 100).toFixed(1)),
+                        createdAt: new Date().toISOString()
+                    };
+                    this.state.eggRecords.push(eggRecord);
+
+                    // Egg weight records
+                    const ewRecord = {
+                        date: d.date,
+                        weight: d.eggWeight,
+                        grade: d.eggWeight >= 60 ? 'A' : d.eggWeight >= 50 ? 'B' : 'C',
+                        quality: d.eggWeight >= 60 ? '✅ Grade A - Premium' : d.eggWeight >= 50 ?
+                            '✅ Grade B - Good' : '⚠️ Grade C - Needs Improvement',
+                        createdAt: new Date().toISOString()
+                    };
+                    this.state.eggWeightRecords.push(ewRecord);
+
+                    // Body weight records
+                    const bwRecord = {
+                        date: d.date,
+                        weight: d.bodyWeight,
+                        age: 20 + Math.floor(i / 2),
+                        status: d.bodyWeight >= 1.80 && d.bodyWeight <= 2.0 ? '✅ Healthy - On Target' :
+                            '✅ Acceptable Range',
+                        createdAt: new Date().toISOString()
+                    };
+                    this.state.bodyWeightRecords.push(bwRecord);
+
+                    // Mortality records
+                    const mortRecord = {
+                        date: d.date,
+                        count: d.mortality,
+                        cause: ['Unknown', 'Disease', 'Injury', 'Stress', 'Natural'][Math.floor(Math.random() * 5)],
+                        cumulative: 0,
+                        rate: 0,
+                        createdAt: new Date().toISOString()
+                    };
+                    this.state.mortalityRecords.push(mortRecord);
+
+                    // Feed records
+                    const feedRecord = {
+                        date: d.date,
+                        amount: d.feed,
+                        type: ['Layer Mash', 'Layer Pellets'][Math.floor(Math.random() * 2)],
+                        costPerKg: 15,
+                        totalCost: d.feed * 15,
+                        eggs: d.eggs,
+                        fcr: parseFloat((d.feed / d.eggs).toFixed(3)),
+                        createdAt: new Date().toISOString()
+                    };
+                    this.state.feedRecords.push(feedRecord);
+                });
+
+                // Update counters
+                this.state.counter.egg = sampleData.length;
+                this.state.counter.eggWeight = sampleData.length;
+                this.state.counter.bodyWeight = sampleData.length;
+                this.state.counter.mortality = sampleData.length;
+                this.state.counter.feed = sampleData.length;
+
+                this.saveState();
+                this.renderAll();
+                this.updateStats();
+                this.addAudit('Sample Data Loaded', 'System', 'Data', 'Sample data generated');
+                showNotification('✅ Sample data loaded successfully!');
+                this.navigateTo('dashboard');
+            }
+        };
+
+        // ================================================================
+        // GLOBAL FUNCTIONS
+        // ================================================================
+
+        function navigateTo(page) { App.navigateTo(page); }
+
+        function generateSampleData() { App.generateSampleData(); }
+
+        function deleteRecord(type, date) { App.deleteRecord(type, date); }
+
+        function exportAllData() { App.exportAllData(); }
+
+        function downloadPDF() {
+            if (App.state.eggRecords.length === 0 && App.state.feedRecords.length === 0) {
+                showNotification('⚠️ No data to export as PDF');
+                return;
+            }
+            showNotification('📄 Use Print → Save as PDF');
+            window.print();
+        }
+
+        function clearAllData() {
+            if (confirm('🗑️ Clear all data? This cannot be undone!')) {
+                App.clearAllData();
+            }
+        }
+
+        function generateDailyReport() { App.generateDailyReport(); }
+
+        function exportDailyReport() {
+            const content = document.getElementById('dailyReportContent').innerText;
+            App.downloadFile(content, 'Daily_Report.txt', 'text/plain');
+            showNotification('📊 Daily report exported');
+        }
+
+        function printDailyReport() {
+            const content = document.getElementById('dailyReportContent').innerHTML;
+            const win = window.open('', '_blank', 'width=600,height=400');
+            if (win) {
+                win.document.write(
+                    `<html><head><title>Daily Report</title><style>body{font-family:Arial;padding:20px;}</style></head><body>${content}</body></html>`
+                    );
+                win.document.close();
+                win.print();
+            }
+        }
+
+        function generateMonthlyReport() { App.generateMonthlyReport(); }
+
+        function exportMonthlyReport() {
+            const content = document.getElementById('monthlyReportContent').innerText;
+            App.downloadFile(content, 'Monthly_Report.txt', 'text/plain');
+            showNotification('📊 Monthly report exported');
+        }
+
+        function calculateCostSummary() { App.calculateCostSummary(); }
+
+        function updateExchangeRates() { App.updateExchangeRates(); }
+
+        function createBackup() { App.createBackup(); }
+
+        function restoreBackup() { App.restoreBackup(); }
+
+        function showNotification(message) {
+            const existing = document.querySelector('.notification-toast');
+            if (existing) existing.remove();
+            const toast = document.createElement('div');
+            toast.className = 'notification-toast';
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            setTimeout(() => {
+                toast.style.animation = 'slideDown 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        function globalSearch(value) {
+            if (value.length < 2) return;
+            const allRecords = [
+                ...App.state.eggRecords.map(r => ({ type: 'Egg', date: r.date, count: r.count })),
+                ...App.state.feedRecords.map(r => ({ type: 'Feed', date: r.date, amount: r.amount })),
+                ...App.state.mortalityRecords.map(r => ({ type: 'Mortality', date: r.date, count: r.count })),
+            ];
+            const results = allRecords.filter(r =>
+                r.date.includes(value) ||
+                String(r.count).includes(value) ||
+                String(r.amount).includes(value)
+            );
+            if (results.length > 0) {
+                showNotification('🔍 Found ' + results.length + ' record(s)');
+            }
+        }
+
+        // ================================================================
+        // INIT
+        // ================================================================
+
+        document.addEventListener('DOMContentLoaded', function() {
+            App.init();
+            const hash = window.location.hash.replace('#', '');
+            if (hash) setTimeout(() => App.navigateTo(hash), 100);
+        });
+
+        window.addEventListener('hashchange', function() {
+            const hash = window.location.hash.replace('#', '');
+            if (hash) App.navigateTo(hash);
+        });
+
+        window.App = App;
+
+        console.log('🐔 Poultry Farm Manager Pro - Ready');
+        console.log('📍 Complete poultry management system for 4,000 birds');
+    </script>
+
+</body>
+</html>
